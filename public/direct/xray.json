@@ -65,8 +65,8 @@
       "settings": {
         "servers": [
           {
-            "address": "4.144.146.21",
-            "port": 80
+            "address": "8.213.151.128",
+            "port": 3128
           }
         ]
       }
@@ -77,8 +77,8 @@
       "settings": {
         "servers": [
           {
-            "address": "8.219.97.248",
-            "port": 80
+            "address": "158.101.152.7",
+            "port": 7890
           }
         ]
       }
@@ -89,8 +89,8 @@
       "settings": {
         "servers": [
           {
-            "address": "8.213.151.128",
-            "port": 3128
+            "address": "4.144.146.21",
+            "port": 80
           }
         ]
       }
@@ -101,8 +101,8 @@
       "settings": {
         "servers": [
           {
-            "address": "158.101.152.7",
-            "port": 7890
+            "address": "45.43.60.220",
+            "port": 8080
           }
         ]
       }

@@ -1,138 +1,135 @@
 {
- "at": "2026-11-29T04:38:17.762Z",
+ "at": "2026-11-29T11:59:15.609Z",
  "stats": {
   "raw_rows": 98,
-  "sstp_nodes": 72,
-  "checked": 1140,
-  "success": 61,
-  "failed": 1079,
-  "residential": 54,
-  "datacenter": 7,
+  "sstp_nodes": 77,
+  "checked": 1148,
+  "success": 60,
+  "failed": 1088,
+  "residential": 55,
+  "datacenter": 5,
   "countries": 3,
   "proxy_candidates": 541,
-  "proxy_alive": 22,
-  "proxy_matched": 14,
-  "worker_ranked": 61,
-  "worker_rank_failed": 5,
-  "worker_ms_median": 2693,
-  "worker_ms_min": 404,
-  "real_ms_measured": 48,
-  "real_ms_median": 2852,
-  "real_ms_min": 1151,
-  "purity_measured": 61,
-  "fraud_median": 5,
-  "fraud_clean": 36,
-  "fraud_dirty": 21,
-  "fraud_bad": 15
+  "proxy_alive": 53,
+  "proxy_matched": 11,
+  "worker_ranked": 60,
+  "worker_rank_failed": 13,
+  "worker_ms_median": 2776,
+  "worker_ms_min": 730,
+  "purity_measured": 60,
+  "fraud_median": 4.5,
+  "fraud_clean": 42,
+  "fraud_dirty": 10,
+  "fraud_bad": 7
  },
- "probe_ms": 52539,
- "total_ms": 984775,
+ "probe_ms": 53058,
+ "total_ms": 499716,
  "countries": [
   "JP",
   "KR",
   "SG"
  ],
- "proxy": "127.0.0.1:7897",
+ "proxy": null,
  "failed": [
   {
-   "host": "vpn994870951.opengw.net",
-   "port": 1856,
-   "error": "2C820000:error:0A000119:SSL routines:tls_get_more_records:decryption failed or bad record mac:openssl\\ssl\\record\\methods\\tls_common.c:874:\n"
+   "host": "vpn468308158.opengw.net",
+   "port": 1715,
+   "error": "连接 vpn468308158.opengw.net:1715 超时"
   },
   {
-   "host": "vpn311787559.opengw.net",
-   "port": 1249,
-   "error": "Client network socket disconnected before secure TLS connection was established"
+   "host": "vpn338197391.opengw.net",
+   "port": 1928,
+   "error": "连接 vpn338197391.opengw.net:1928 超时"
   },
   {
-   "host": "vpn291090802.opengw.net",
-   "port": 1878,
-   "error": "Client network socket disconnected before secure TLS connection was established"
+   "host": "vpn467945545.opengw.net",
+   "port": 1526,
+   "error": "连接 vpn467945545.opengw.net:1526 超时"
   },
   {
-   "host": "vpn686472682.opengw.net",
-   "port": 1490,
-   "error": "Client network socket disconnected before secure TLS connection was established"
+   "host": "vpn915752162.opengw.net",
+   "port": 1882,
+   "error": "连接 vpn915752162.opengw.net:1882 超时"
   },
   {
-   "host": "vpn705688819.opengw.net",
+   "host": "vpn827317201.opengw.net",
+   "port": 1641,
+   "error": "连接 vpn827317201.opengw.net:1641 超时"
+  },
+  {
+   "host": "vpn578383011.opengw.net",
+   "port": 1532,
+   "error": "连接 vpn578383011.opengw.net:1532 超时"
+  },
+  {
+   "host": "vpn935221691.opengw.net",
    "port": 995,
-   "error": "TLS 握手超时"
+   "error": "连接 vpn935221691.opengw.net:995 超时"
   },
   {
-   "host": "vpn630461743.opengw.net",
-   "port": 1378,
-   "error": "Client network socket disconnected before secure TLS connection was established"
+   "host": "vpn384148136.opengw.net",
+   "port": 1968,
+   "error": "connect ECONNREFUSED 175.208.112.245:1968"
   },
   {
-   "host": "vpn161939641.opengw.net",
-   "port": 1374,
-   "error": "Client network socket disconnected before secure TLS connection was established"
-  },
-  {
-   "host": "vpn418123746.opengw.net",
-   "port": 1255,
-   "error": "隧道内 TCP 握手超时"
-  },
-  {
-   "host": "vpn862880736.opengw.net",
-   "port": 1216,
-   "error": "Client network socket disconnected before secure TLS connection was established"
-  },
-  {
-   "host": "vpn957800184.opengw.net",
-   "port": 1266,
-   "error": "Client network socket disconnected before secure TLS connection was established"
-  },
-  {
-   "host": "vpn731341284.opengw.net",
-   "port": 1991,
-   "error": "Client network socket disconnected before secure TLS connection was established"
-  },
-  {
-   "host": "vpn979052232.opengw.net",
-   "port": 1366,
-   "error": "Client network socket disconnected before secure TLS connection was established"
-  },
-  {
-   "host": "vpn967488120.opengw.net",
+   "host": "vpn543687977.opengw.net",
    "port": 995,
-   "error": "Client network socket disconnected before secure TLS connection was established"
+   "error": "连接 vpn543687977.opengw.net:995 超时"
   },
   {
-   "host": "public-vpn-53.opengw.net",
+   "host": "vpn852991202.opengw.net",
+   "port": 1741,
+   "error": "连接 vpn852991202.opengw.net:1741 超时"
+  },
+  {
+   "host": "public-vpn-38.opengw.net",
    "port": 443,
    "error": "连接已被对端关闭"
   },
   {
-   "host": "2i6.opengw.net",
-   "port": 443,
-   "error": "隧道内 TCP 握手超时"
+   "host": "154.18.220.190",
+   "port": 5678,
+   "error": "CONNECT 响应异常: "
   },
   {
-   "host": "104.248.151.220",
-   "port": 57554,
-   "error": "连接 104.248.151.220:57554 超时"
+   "host": "154.18.220.190",
+   "port": 5678,
+   "error": "代理在握手完成前关闭连接"
   },
   {
-   "host": "104.248.151.220",
-   "port": 57554,
-   "error": "连接 104.248.151.220:57554 超时"
+   "host": "8.219.94.23",
+   "port": 7890,
+   "error": "隧道内 TLS 握手超时"
   },
   {
-   "host": "43.108.84.178",
-   "port": 1080,
-   "error": "read ECONNRESET"
-  },
-  {
-   "host": "43.108.84.178",
-   "port": 1080,
+   "host": "8.219.94.23",
+   "port": 7890,
    "error": "代理握手超时"
   },
   {
-   "host": "43.167.209.118",
-   "port": 2290,
-   "error": "connect ECONNREFUSED 43.167.209.118:2290"
+   "host": "34.124.190.108",
+   "port": 8080,
+   "error": "CONNECT 被拒绝: HTTP 501"
+  },
+  {
+   "host": "34.124.190.108",
+   "port": 8080,
+   "error": "代理握手超时"
+  },
+  {
+   "host": "51.79.173.71",
+   "port": 443,
+   "error": "CONNECT 响应异常: "
+  },
+  {
+   "host": "51.79.173.71",
+   "port": 443,
+   "error": "代理握手超时"
+  },
+  {
+   "host": "23.106.249.34",
+   "port": 21125,
+   "error": "CONNECT 响应异常: "
   }
  ]
 }
