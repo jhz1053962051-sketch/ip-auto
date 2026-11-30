@@ -4,8 +4,8 @@
 # Clash / mihomo：把 https://jhz1053962051-sketch.github.io/ip-auto/direct/clash.yaml 作为订阅地址导入
 # Xray：tools/xray.exe run -c public/direct/xray.json，socks 端口 10800 起（顺序与下表一致）
 
- 1. KR | http | 机房 | 8.213.151.128:3128 | 505ms | 8.213.151.128 | Alibaba.com Singapore E-Commerce Private Limited
- 2. JP | http | 机房 | 158.101.152.7:7890 | 630ms | 158.101.152.7 | Oracle Cloud Infrastructure (ap-tokyo-1)
- 3. SG | http | 机房 | 4.144.146.21:80 | 657ms | 20.44.210.140 | Microsoft Azure Cloud (southeastasia)
- 4. JP | http | 机房 | 45.43.60.220:8080 | 1006ms | 45.43.60.220 | UCLOUD
- 5. KR | http | 住宅 | 222.111.130.73:8080 | 1310ms | 222.111.130.73 | Korea Telecom
+ 1. KR | http | 机房 | 8.213.151.128:3128 | 265ms | 8.213.151.128 | Alibaba.com Singapore E-Commerce Private Limited
+ 2. JP | http | 机房 | 8.209.255.13:3128 | 613ms | 8.209.255.13 | Alibaba.com Singapore E-Commerce Private Limited
+ 3. SG | http | 机房 | 8.219.97.248:80 | 1625ms | 8.219.64.236 | Alibaba.com Singapore E-Commerce Private Limited
+ 4. SG | http | 机房 | 152.42.236.151:1081 | 1700ms | 152.42.236.151 | DigitalOcean, LLC
+ 5. JP | http | 机房 | 45.43.60.220:8080 | 2435ms | 45.43.60.220 | UCLOUD

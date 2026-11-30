@@ -7,29 +7,29 @@ mode: rule
 log-level: info
 
 proxies:
-  - name: "KR-机房-505ms-8.213.151.128"
+  - name: "KR-机房-265ms-8.213.151.128"
     type: http
     server: 8.213.151.128
     port: 3128
 
-  - name: "JP-机房-630ms-158.101.152.7"
+  - name: "JP-机房-613ms-8.209.255.13"
     type: http
-    server: 158.101.152.7
-    port: 7890
+    server: 8.209.255.13
+    port: 3128
 
-  - name: "SG-机房-657ms-4.144.146.21"
+  - name: "SG-机房-1625ms-8.219.97.248"
     type: http
-    server: 4.144.146.21
+    server: 8.219.97.248
     port: 80
 
-  - name: "JP-机房-1006ms-45.43.60.220"
+  - name: "SG-机房-1700ms-152.42.236.151"
+    type: http
+    server: 152.42.236.151
+    port: 1081
+
+  - name: "JP-机房-2435ms-45.43.60.220"
     type: http
     server: 45.43.60.220
-    port: 8080
-
-  - name: "KR-住宅-1310ms-222.111.130.73"
-    type: http
-    server: 222.111.130.73
     port: 8080
 
 proxy-groups:
@@ -39,34 +39,34 @@ proxy-groups:
     interval: 300
     tolerance: 60
     proxies:
-      - "KR-机房-505ms-8.213.151.128"
-      - "JP-机房-630ms-158.101.152.7"
-      - "SG-机房-657ms-4.144.146.21"
-      - "JP-机房-1006ms-45.43.60.220"
-      - "KR-住宅-1310ms-222.111.130.73"
+      - "KR-机房-265ms-8.213.151.128"
+      - "JP-机房-613ms-8.209.255.13"
+      - "SG-机房-1625ms-8.219.97.248"
+      - "SG-机房-1700ms-152.42.236.151"
+      - "JP-机房-2435ms-45.43.60.220"
 
   - name: "KR"
     type: url-test
     url: "http://www.gstatic.com/generate_204"
     interval: 300
     proxies:
-      - "KR-机房-505ms-8.213.151.128"
-      - "KR-住宅-1310ms-222.111.130.73"
+      - "KR-机房-265ms-8.213.151.128"
 
   - name: "JP"
     type: url-test
     url: "http://www.gstatic.com/generate_204"
     interval: 300
     proxies:
-      - "JP-机房-630ms-158.101.152.7"
-      - "JP-机房-1006ms-45.43.60.220"
+      - "JP-机房-613ms-8.209.255.13"
+      - "JP-机房-2435ms-45.43.60.220"
 
   - name: "SG"
     type: url-test
     url: "http://www.gstatic.com/generate_204"
     interval: 300
     proxies:
-      - "SG-机房-657ms-4.144.146.21"
+      - "SG-机房-1625ms-8.219.97.248"
+      - "SG-机房-1700ms-152.42.236.151"
 
 rules:
   - MATCH,最快
