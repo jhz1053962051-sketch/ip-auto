@@ -42,16 +42,6 @@
         "auth": "noauth",
         "udp": false
       }
-    },
-    {
-      "tag": "in-4",
-      "listen": "127.0.0.1",
-      "port": 10804,
-      "protocol": "socks",
-      "settings": {
-        "auth": "noauth",
-        "udp": false
-      }
     }
   ],
   "outbounds": [
@@ -65,7 +55,7 @@
       "settings": {
         "servers": [
           {
-            "address": "8.213.151.128",
+            "address": "8.209.255.13",
             "port": 3128
           }
         ]
@@ -77,8 +67,8 @@
       "settings": {
         "servers": [
           {
-            "address": "8.209.255.13",
-            "port": 3128
+            "address": "180.34.95.17",
+            "port": 8080
           }
         ]
       }
@@ -89,7 +79,7 @@
       "settings": {
         "servers": [
           {
-            "address": "8.219.97.248",
+            "address": "4.144.146.21",
             "port": 80
           }
         ]
@@ -101,20 +91,8 @@
       "settings": {
         "servers": [
           {
-            "address": "152.42.236.151",
-            "port": 1081
-          }
-        ]
-      }
-    },
-    {
-      "tag": "p4",
-      "protocol": "http",
-      "settings": {
-        "servers": [
-          {
-            "address": "45.43.60.220",
-            "port": 8080
+            "address": "158.101.152.7",
+            "port": 7890
           }
         ]
       }
@@ -150,13 +128,6 @@
           "in-3"
         ],
         "outboundTag": "p3"
-      },
-      {
-        "type": "field",
-        "inboundTag": [
-          "in-4"
-        ],
-        "outboundTag": "p4"
       }
     ]
   }
