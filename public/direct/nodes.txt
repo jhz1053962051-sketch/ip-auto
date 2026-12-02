@@ -4,12 +4,9 @@
 # Clash / mihomo：把 https://jhz1053962051-sketch.github.io/ip-auto/direct/clash.yaml 作为订阅地址导入
 # Xray：tools/xray.exe run -c public/direct/xray.json，socks 端口 10800 起（顺序与下表一致）
 
- 1. JP | http | 机房 | 8.209.255.13:3128 | 632ms | 8.209.255.13 | Alibaba.com Singapore E-Commerce Private Limited
- 2. JP | http | 住宅 | 180.34.95.17:8080 | 659ms | 180.34.95.17 | Open Computer Network
- 3. KR | http | 住宅 | 59.15.44.65:3128 | 716ms | 59.15.44.65 | Kornet
- 4. KR | http | 机房 | 8.213.151.128:3128 | 716ms | 8.213.151.128 | Alibaba.com Singapore E-Commerce Private Limited
- 5. SG | http | 机房 | 4.144.146.21:80 | 919ms | 20.44.210.140 | Microsoft Azure Cloud (southeastasia)
- 6. JP | http | 机房 | 158.101.152.7:7890 | 1142ms | 158.101.152.7 | Oracle Cloud Infrastructure (ap-tokyo-1)
- 7. SG | http | 机房 | 159.223.41.216:9090 | 1227ms | 159.223.41.216 | DigitalOcean, LLC
- 8. KR | http | 机房 | 43.128.144.133:18080 | 1771ms | 43.128.144.133 | Tencent Cloud Computing
- 9. SG | http | 机房 | 8.219.97.248:80 | 1942ms | 8.219.64.236 | Alibaba.com Singapore E-Commerce Private Limited
+ 1. KR | http | 机房 | 8.213.151.128:3128 | 272ms | 8.213.151.128 | Alibaba.com Singapore E-Commerce Private Limited
+ 2. SG | http | 机房 | 4.144.146.21:80 | 294ms | 20.44.210.140 | Microsoft Azure Cloud (southeastasia)
+ 3. SG | http | 机房 | 8.219.97.248:80 | 422ms | 8.219.64.236 | Alibaba.com Singapore E-Commerce Private Limited
+ 4. JP | http | 机房 | 8.209.255.13:3128 | 628ms | 8.209.255.13 | Alibaba.com Singapore E-Commerce Private Limited
+ 5. KR | http | 机房 | 43.128.144.133:18080 | 851ms | 43.128.144.133 | Tencent Cloud Computing
+ 6. SG | http | 机房 | 159.223.41.216:9090 | 870ms | 159.223.41.216 | DigitalOcean, LLC

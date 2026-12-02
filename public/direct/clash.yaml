@@ -7,50 +7,35 @@ mode: rule
 log-level: info
 
 proxies:
-  - name: "JP-机房-632ms-8.209.255.13"
-    type: http
-    server: 8.209.255.13
-    port: 3128
-
-  - name: "JP-住宅-659ms-180.34.95.17"
-    type: http
-    server: 180.34.95.17
-    port: 8080
-
-  - name: "KR-住宅-716ms-59.15.44.65"
-    type: http
-    server: 59.15.44.65
-    port: 3128
-
-  - name: "KR-机房-716ms-8.213.151.128"
+  - name: "KR-机房-272ms-8.213.151.128"
     type: http
     server: 8.213.151.128
     port: 3128
 
-  - name: "SG-机房-919ms-4.144.146.21"
+  - name: "SG-机房-294ms-4.144.146.21"
     type: http
     server: 4.144.146.21
     port: 80
 
-  - name: "JP-机房-1142ms-158.101.152.7"
+  - name: "SG-机房-422ms-8.219.97.248"
     type: http
-    server: 158.101.152.7
-    port: 7890
+    server: 8.219.97.248
+    port: 80
 
-  - name: "SG-机房-1227ms-159.223.41.216"
+  - name: "JP-机房-628ms-8.209.255.13"
     type: http
-    server: 159.223.41.216
-    port: 9090
+    server: 8.209.255.13
+    port: 3128
 
-  - name: "KR-机房-1771ms-43.128.144.133"
+  - name: "KR-机房-851ms-43.128.144.133"
     type: http
     server: 43.128.144.133
     port: 18080
 
-  - name: "SG-机房-1942ms-8.219.97.248"
+  - name: "SG-机房-870ms-159.223.41.216"
     type: http
-    server: 8.219.97.248
-    port: 80
+    server: 159.223.41.216
+    port: 9090
 
 proxy-groups:
   - name: "最快"
@@ -59,42 +44,36 @@ proxy-groups:
     interval: 300
     tolerance: 60
     proxies:
-      - "JP-机房-632ms-8.209.255.13"
-      - "JP-住宅-659ms-180.34.95.17"
-      - "KR-住宅-716ms-59.15.44.65"
-      - "KR-机房-716ms-8.213.151.128"
-      - "SG-机房-919ms-4.144.146.21"
-      - "JP-机房-1142ms-158.101.152.7"
-      - "SG-机房-1227ms-159.223.41.216"
-      - "KR-机房-1771ms-43.128.144.133"
-      - "SG-机房-1942ms-8.219.97.248"
-
-  - name: "JP"
-    type: url-test
-    url: "http://www.gstatic.com/generate_204"
-    interval: 300
-    proxies:
-      - "JP-机房-632ms-8.209.255.13"
-      - "JP-住宅-659ms-180.34.95.17"
-      - "JP-机房-1142ms-158.101.152.7"
+      - "KR-机房-272ms-8.213.151.128"
+      - "SG-机房-294ms-4.144.146.21"
+      - "SG-机房-422ms-8.219.97.248"
+      - "JP-机房-628ms-8.209.255.13"
+      - "KR-机房-851ms-43.128.144.133"
+      - "SG-机房-870ms-159.223.41.216"
 
   - name: "KR"
     type: url-test
     url: "http://www.gstatic.com/generate_204"
     interval: 300
     proxies:
-      - "KR-住宅-716ms-59.15.44.65"
-      - "KR-机房-716ms-8.213.151.128"
-      - "KR-机房-1771ms-43.128.144.133"
+      - "KR-机房-272ms-8.213.151.128"
+      - "KR-机房-851ms-43.128.144.133"
 
   - name: "SG"
     type: url-test
     url: "http://www.gstatic.com/generate_204"
     interval: 300
     proxies:
-      - "SG-机房-919ms-4.144.146.21"
-      - "SG-机房-1227ms-159.223.41.216"
-      - "SG-机房-1942ms-8.219.97.248"
+      - "SG-机房-294ms-4.144.146.21"
+      - "SG-机房-422ms-8.219.97.248"
+      - "SG-机房-870ms-159.223.41.216"
+
+  - name: "JP"
+    type: url-test
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+    proxies:
+      - "JP-机房-628ms-8.209.255.13"
 
 rules:
   - MATCH,最快
