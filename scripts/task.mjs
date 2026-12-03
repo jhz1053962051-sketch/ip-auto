@@ -64,6 +64,7 @@ function install() {
   const wrapper = path.join(__dirname, 'run-task.cmd');
   const DIRECT = path.join(ROOT, 'scripts', 'make-direct-sub.mjs');
   const PUBLISH = path.join(ROOT, 'scripts', 'publish.mjs');
+  const E2E = path.join(ROOT, 'scripts', 'apply-e2e.mjs');
   const cmdBody = [
     '@echo off',
     'rem 计划任务入口：由 scripts/task.mjs 注册的 ip-auto-daily 调用',
@@ -86,6 +87,9 @@ function install() {
     `"${NODE}" "${RUNNER}" >> "logs\\task.log" 2>&1`,
     'set RC=%ERRORLEVEL%',
     'echo ===== collect end rc=%RC% ===== >> "logs\\task.log"',
+    'rem 副线零：真实客户端逐条验一遍（探针说能连不等于客户端能连），不过的摘掉',
+    `"${NODE}" "${E2E}" --attempts 2 >> "logs\\task.log" 2>&1`,
+    'echo ===== e2e end rc=%ERRORLEVEL% ===== >> "logs\\task.log"',
     'rem 副线一：直连节点（公共代理池波动大，失败保留上一轮产物）',
     `"${NODE}" "${DIRECT}" --max 300 --max-ms 2500 >> "logs\\task.log" 2>&1`,
     'echo ===== direct end rc=%ERRORLEVEL% ===== >> "logs\\task.log"',
