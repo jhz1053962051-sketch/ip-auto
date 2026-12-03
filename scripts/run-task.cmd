@@ -20,7 +20,7 @@ echo ===== %date% %time% start ===== >> "logs\task.log"
 set RC=%ERRORLEVEL%
 echo ===== collect end rc=%RC% ===== >> "logs\task.log"
 rem 副线零：真实客户端逐条验一遍（探针说能连不等于客户端能连），不过的摘掉
-"C:\Program Files\nodejs\node.exe" "C:\Users\J1053\Documents\ip-auto\scripts\apply-e2e.mjs" --attempts 2 >> "logs\task.log" 2>&1
+"C:\Program Files\nodejs\node.exe" "C:\Users\J1053\Documents\ip-auto\scripts\apply-e2e.mjs" --attempts 3 >> "logs\task.log" 2>&1
 echo ===== e2e end rc=%ERRORLEVEL% ===== >> "logs\task.log"
 rem 副线一：直连节点（公共代理池波动大，失败保留上一轮产物）
 "C:\Program Files\nodejs\node.exe" "C:\Users\J1053\Documents\ip-auto\scripts\make-direct-sub.mjs" --max 300 --max-ms 2500 >> "logs\task.log" 2>&1
