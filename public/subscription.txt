@@ -16,16 +16,12 @@ http://8.209.255.13:3128
 sstp://vpn:vpn@vpn107250198.opengw.net:1824
 #KR-住宅-121.167.125.7
 sstp://vpn:vpn@vpn525487168.opengw.net:1636
-#JP-住宅-60.143.120.123
-sstp://vpn:vpn@vpn526062445.opengw.net:1999
 #JP-住宅-126.208.100.178
 sstp://vpn:vpn@vpn681398325.opengw.net:1256
 #KR-住宅-175.213.141.229
 sstp://vpn:vpn@vpn484776697.opengw.net:995
 #KR-机房-43.128.144.133
 http://43.128.144.133:18080
-#KR-住宅-211.216.117.13
-sstp://vpn:vpn@vpn977196819.opengw.net:995
 #KR-住宅-1.243.127.70
 sstp://vpn:vpn@vpn162946942.opengw.net:1456
 #KR-住宅-119.70.160.35
