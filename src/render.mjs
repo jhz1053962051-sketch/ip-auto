@@ -217,6 +217,7 @@ function geminiNote(s) {
     <b style="color:var(--warn)">${scanFail ?? 0} 个隧道不通</b>。
     ${Number.isFinite(s.fraud_cut) ? `其中没能过纯净度门槛（欺诈分 &gt; ${s.fraud_cut}）的另有 ${Math.max(0, (scanOk ?? 0) - (s.gem_measured ?? 0))} 个，也摘掉了。` : ''}
     现在表里留下的 ${s.gem_measured} 个全部可连 Gemini。
+    ${Number.isFinite(s.e2e_measured) ? `<br><b>而且还逐个用真实客户端验过</b>：起一个 Xray 进程读订阅里那条 vless 链接，真的去连一次 Google。${s.e2e_measured} 个里 ${s.e2e_pass} 个通、${s.e2e_fail} 个摘掉（探针说能用而客户端真的连不上，通常是入口落在坏 colo 或 ws 载荷不对 —— 这时只信客户端）。` : ''}
     <br>实测下来失败<b>几乎都不是「Google 封了日本/韩国」</b>，而是隧道本身握手失败 ——
     换一个国家并不会变好，换一条稳定的隧道才会。
     <br>表格默认已按「能连 Gemini → 延迟从低到高 → 欺诈分从低到高」排序，

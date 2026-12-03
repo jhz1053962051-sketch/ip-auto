@@ -74,7 +74,26 @@ export const EDGE_DOMAINS = [
  *   securecircle.com     非 CF IP，TLS alert
  */
 
-export const EDGE_HOSTS = [...EDGE_IPS, ...EDGE_DOMAINS].map(h => h + ':443');
+/**
+ * 实际参与轮转的入口。**只用 IP 组** —— 2026-12-03 实测（test/entry-health.mjs，同一节点只换入口）：
+ *
+ *   104.26.* 十个 HKG IP：1.16~1.58s，10/10 全通
+ *   cdn.ctn32.us.kg      8.8s
+ *   www.sloomb.com       3.9s
+ *   www.dbs.com.sg       5.3s
+ *   cdn.204910.best      11.8s 且 1/2 超时
+ *   op.chinwa.eu.cc      23.4s 且 1/2 超时
+ *   www.mfyx.cn          0/2，TLS 握手超时（换了 3 次仍不通）
+ *
+ * 域名组慢 3~20 倍，还会随机不通。它们要落 LAX colo，而 Worker 就在 colo 上跑，
+ * 落到 LAX 就是跨太平洋两个来回。之前 21 个节点里 e2e 挂了 5 个，挂的全是
+ * 被轮转到域名入口的那几条 —— 所以轮转池只留 IP 组。
+ * EDGE_DOMAINS 仍然保留：104.26.0.0/24 万一被封，它们是唯一还能解析到 CF anycast 的备胎。
+ */
+export const EDGE_HOSTS = [...EDGE_IPS].map(h => h + ':443');
+
+/** 全部备选入口（含域名备份组），只在排查时用，不参与订阅轮转 */
+export const EDGE_HOSTS_ALL = [...EDGE_IPS, ...EDGE_DOMAINS].map(h => h + ':443');
 
 export const COUNTRY_ZH = {
   JP: '日本', KR: '韩国', SG: '新加坡', TH: '泰国', TW: '台湾', HK: '香港',
