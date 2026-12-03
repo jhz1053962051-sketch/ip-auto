@@ -111,6 +111,11 @@ export function buildVlessNodes(data, { host, uuid, edgeHosts = EDGE_HOSTS }) {
         // 纯净度（Scamalytics 欺诈分）也透传：页面要显示，排序也要用
         fraud: Number.isFinite(n.fraud) ? n.fraud : null,
         fraud_risk: n.fraud_risk || null,
+        // Gemini 可达性（ok / blocked / fail）：用户拿节点就是为了连 Gemini，
+        // 这一列比延迟更能决定「能不能用」，所以排序第一键也是它。
+        gem: n.gem || null,
+        gem_why: n.gem_why || '',
+        gem_ms: Number.isFinite(n.gem_ms) ? n.gem_ms : null,
         residential: n.residential === 'residential',
         vless: `vless://${uuid}@${entry.replace(':443', '')}:443?${qs}#${encodeURIComponent(name)}`,
         protocol: proto,

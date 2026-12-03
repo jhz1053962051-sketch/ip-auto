@@ -153,6 +153,24 @@ export async function probePurityBatch(ips, { proxy = null, concurrency = 4, tim
       error: r.ok ? undefined : r.error || `HTTP ${r.status}`,
     });
   }
+
+  // 补查一轮：并发 4 打 Scamalytics 时偶尔会有一两个被限速/超时。
+  // 为什么值得多花这几秒：门槛把「分数未知」当成不可信（见 run.mjs 7.8 的注释），
+  // 一次网络抖动就让一个本来干净的节点被摘掉，代价比多等 3 秒大得多。
+  const missed = [...out.entries()].filter(([, v]) => !v.ok || !Number.isFinite(v.fraud)).map(([ip]) => ip);
+  if (missed.length) {
+    log?.(`[purity] 补查 ${missed.length} 个没查到分数的 IP（串行，降低被限速概率）`);
+    let fixed = 0;
+    for (const ip of missed) {
+      const r = await probePurity(ip, { proxy, timeoutMs: Math.max(timeoutMs, 25000), attempts: 3, log });
+      if (r && r.ok && Number.isFinite(r.fraud)) {
+        out.set(ip, { ok: true, fraud: r.fraud, risk: r.risk || null, operator: r.operator || null });
+        fixed++;
+      }
+    }
+    if (fixed) log?.(`[purity] 补查救回 ${fixed}/${missed.length} 个`);
+  }
+
   const okCount = [...out.values()].filter((v) => v.ok).length;
   log?.(`[purity] 可查 ${okCount}/${uniq.length}`);
   return out;

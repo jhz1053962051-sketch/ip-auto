@@ -243,6 +243,59 @@ node test/purity-unit.mjs          # 解析器单测（27 断言，改正则后�
 
 参考：https://github.com/hoochanlon/fq-book 的 `docs/abc/pure.md`（该书无 LICENSE，只借鉴「纯净度这回事」的思路，未复制任何代码）。
 
+### Gemini：能不能连，跟国家没关系
+
+**结论先放这里：60 个节点全量测下来，因为地区被 Google 封的是 0 个。** 用户说「连不上 Gemini」，原因是隧道本身不稳，加上走 Cloudflare Worker 绕路之后大流量页面传不完整 —— 不是日本/韩国的出口被拒。
+
+#### 判据（校准过的，别改）
+
+探针打 `https://generativelanguage.googleapis.com/v1beta/models?key=INVALIDKEY123`，只回 245 字节：
+
+| 响应 | 判定 | 含义 |
+| --- | --- | --- |
+| `400` + `API_KEY_INVALID` | **可用** | 地区放行，只是 key 是假的 |
+| `403` + `ACCESS_DENIED` | **封禁** | 这个出口的地区被拒 |
+| `429` | 封禁 | 出口被太多人共用 |
+| 连不上 / TLS 断 | 不通 | 隧道问题 |
+
+**两个坑，都踩过：**
+
+1. **不带 key 的 403 不是地区信号。** 本机用 7897 代理（出口 `123.1.82.88 / NRT`）不戴 key 打同一个接口，回的是 `403 ACCESS_DENIED / Permission denied on the service.` —— 看着像被封，其实只是 Google 对空凭据的通用拒绝。同一个代理加上 `?key=INVALIDKEY123`，立刻变成 `400 API_KEY_INVALID`。**必须带一个假 key 才能问出「地区通不通」。**
+2. **不能拿 `gemini.google.com/app` 的 body 当判据。** 那个页面正常约 937 KB，经隧道传输经常被截断：`日本-机房-01` 连测三次都返回 200，body 分别是 `233166 / 53077 / 249548` 字节，`</html>` 全是缺的。拿完整性当判据会误杀一片好节点。
+
+#### 60 节点实测
+
+```
+gem ok 39 / blocked 0 / fail 21
+隧道直连 gemini.google.com/app 成功 29（另 10 个能连 API 但大页面抓不完）
+```
+
+21 个 fail 全是隧道层错误：`Client network socket disconnected before secure TLS connection was established`、`TLS 握手超时`、`read ECONNRESET`、`bad record mac`。
+
+**欺诈分和 Gemini 可达性也不相关。** 22 个 `fraud=100` 的脏节点里，多数 Gemini 探测仍然是 ok。同理，「住宅」这个标签也说明不了什么 —— 这是上一节纯净度那件事的延续。
+
+#### 三道门槛（`src/run.mjs` 7.6 / 7.8 / 7.9）
+
+按顺序筛，顺序不能换：
+
+1. **能用吗**（7.6）：`gem === 'ok'` 且 `real_ms` 有值。隧道断了或连不上 Gemini 的直接摘掉，不进订阅。
+2. **干净吗**（7.8）：欺诈分硬门槛，默认 `≤49`。三档 fallback（49 → 74 → 100），取第一个能留下至少 8 个的档 —— 一刀切 49 分有时会把可用集合砍到个位数。
+3. **顺手吗**（7.9）：延迟尾剔，默认关（`--max-real-ms 0`）。打开后砍掉明显离群的尾巴，但只在剩下的还够多时才砍。
+
+**一个必须记住的细节：未知分数不能当免死金牌。** 最早 7.8 的条件是 `!Number.isFinite(n.fraud) || n.fraud <= cap` —— Scamalytics 超时的节点 `fraud` 是 `null`，就这么被放行了。事后补查发现其中一个 `118.106.120.218` 正是**满分 100**。现在改成只有放宽到 74 分那一档才把未知算进来；同时 `probePurityBatch` 批量跑完会把没查到分数的 IP 串行补查一次（抖动是常态，救回来的概率比多等三秒划算）。
+
+#### 看页面怎么读
+
+节点表里 `Gemini` 那一列：`可用` = 地区放行、`被封` = 403、`不通` = 隧道断、`—` = 没测。排序主键就是这一列（能用的在前），第二键才是延迟，第三键欺诈分 —— 1.2 秒但连不上 Gemini 的节点，价值是 0。
+
+单独重跑门槛不用重新采集（3 秒）：
+
+```bash
+node scripts/apply-filters.mjs                    # 默认：Gemini ok + 欺诈分 ≤49
+node scripts/apply-filters.mjs --max-real-ms 6000 # 再加延迟尾剔
+node scripts/apply-filters.mjs --dry-run          # 只看会摘掉谁，不落盘
+```
+
 ---
 
 ## 一、已验证的事实（本机实跑，非推测）

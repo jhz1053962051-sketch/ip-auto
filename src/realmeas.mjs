@@ -27,6 +27,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { socksHttpGet, parseTrace } from './socksprobe.mjs';
+import { probeGemini } from './gemini.mjs';
 
 const TARGET_HOST = 'cloudflare.com';
 const TARGET_PATH = '/cdn-cgi/trace';
@@ -151,6 +152,11 @@ export async function measureReal(nodes, {
     try {
       await new Promise((r) => setTimeout(r, startupMs));
       results[idx] = await probePort(port, { timeoutMs, expect: expectCc(item.cfg.name) });
+      // Gemini 探测复用同一个进程：隧道已经热了，多探一个 245 字节的接口几乎不花钱。
+      // 顺序刻意放在延迟之后 —— 延迟失败说明隧道本身就断，再探 Gemini 只会白等一轮超时。
+      results[idx].gem = results[idx].error
+        ? { level: 'fail', why: '隧道不可用', ms: null }
+        : await probeGemini(port, { timeoutMs: 12000, attempt: 2 });
       return results[idx];
     } finally {
       try { child.kill(); } catch { /* 已退出 */ }
@@ -188,6 +194,10 @@ export async function measureReal(nodes, {
       real_colo: r.colo || '',
       real_error: r.error || (Number.isFinite(r.ms) ? '' : 'FAIL'),
       matched: !!item.n?.real,
+      // Gemini 档位跟着同一轮实测一起出来，页面和筛选都靠这三个字段
+      gem: r.gem?.level || 'fail',
+      gem_why: r.gem?.why || '',
+      gem_ms: Number.isFinite(r.gem?.ms) ? r.gem.ms : null,
     });
   }
   const vals = flat.filter((x) => Number.isFinite(x.real_ms)).map((x) => x.real_ms).sort((a, b) => a - b);
@@ -203,7 +213,9 @@ export async function measureReal(nodes, {
 /** 把测得的 real_ms 按 host:port 写回节点数组（原地改） */
 export function applyRealMs(nodes, flat) {
   const byAddr = new Map();
+  const gemAddr = new Map();
   for (const it of flat) {
+    if (it.gem) gemAddr.set(it.real, it);
     if (!Number.isFinite(it.real_ms)) continue;
     byAddr.set(it.real, it);
   }
@@ -211,12 +223,21 @@ export function applyRealMs(nodes, flat) {
   for (const n of nodes) {
     // 优先用节点真身的地址（n.real，如 vpn123.opengw.net:1524）；
     // 退回 host:port 只对直连类节点成立 —— 走 CF 的节点 host 是边缘 IP（104.26.x.x），会撞车。
+    const key = n.real || `${n.host}:${n.port}`;
     const it = byAddr.get(n.real) || byAddr.get(`${n.host}:${n.port}`);
     if (it) {
       n.real_ms = it.real_ms;
       if (it.real_loc) n.real_loc = it.real_loc;
       if (it.real_ip) n.real_ip = it.real_ip;
       hit++;
+    }
+    // Gemini 档位与 real_ms 分开写：延迟测失败（隧道断）也照样要标记 gem=fail，
+    // 这样页面上「不可用」的节点不会被误显示成「没测过」。
+    const g = gemAddr.get(n.real) || gemAddr.get(key);
+    if (g) {
+      n.gem = g.gem;
+      n.gem_why = g.gem_why || '';
+      if (Number.isFinite(g.gem_ms)) n.gem_ms = g.gem_ms;
     }
   }
   return hit;

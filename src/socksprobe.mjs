@@ -55,6 +55,10 @@ function tlsOver(socket, servername, timeoutMs) {
   return new Promise((resolve, reject) => {
     const t = tls.connect({ socket, servername, ALPNProtocols: ['http/1.1'], rejectUnauthorized: false });
     const timer = setTimeout(() => { t.destroy(); reject(new Error('TLS 握手超时')); }, timeoutMs);
+    // 握手失败后 socket 仍可能再吐一个 error（ECONNRESET / bad record mac），
+    // 若此时已经没有 error 监听者，Node 会把它抛成未捕获异常直接把进程带走。
+    // 所以先挂一个常驻的空监听，再挂一次性的 reject 监听。
+    t.on('error', () => {});
     t.once('secureConnect', () => { clearTimeout(timer); resolve(t); });
     t.once('error', (e) => { clearTimeout(timer); reject(new Error(`TLS 失败：${e.message}`)); });
   });
@@ -83,6 +87,8 @@ export async function socksHttpGet(port, host, path = '/', {
   const chunks = [];
   if (rest && rest.length) chunks.push(rest);
   let ttfb = null;
+  // 常驻空监听：Promise 已 settle（end/close）之后再来的 error 会导致未捕获异常。
+  conn.on('error', () => {});
   await new Promise((resolve, reject) => {
     const timer = setTimeout(() => { conn.destroy(); resolve(); }, timeoutMs);
     conn.on('data', (d) => {

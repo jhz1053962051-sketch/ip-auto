@@ -68,6 +68,12 @@ jobs:
           # 万一被限速，run.mjs 里那一段是 try/catch，失败只是少一列，不影响订阅。
           IP_AUTO_PURITY: '1'
           IP_AUTO_PURITY_CONCURRENCY: '3'
+          # 三道门槛在 CI 里要松两档：GitHub Actions 既没有 xray.exe（测不出 real_ms，
+          # 也测不出 Gemini），也没有用户那边的网络位置 —— 按「本机能连」去筛等于全筛空。
+          # 所以 CI 只保留纯净度门槛，节点可用性交给本机 12:30 那一轮。
+          IP_AUTO_GEM_ONLY: '0'
+          IP_AUTO_DROP_DEAD: '0'
+          IP_AUTO_MAX_FRAUD: '49'
           # 产物里的订阅地址（可选，只用于页面展示）
           IP_AUTO_NODES_URL: ${{ vars.NODES_URL }}
         run: node src/run.mjs

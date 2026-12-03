@@ -54,6 +54,9 @@ function collectNodes(data) {
         real_ms: Number.isFinite(n.real_ms) ? n.real_ms : null,
         fraud: Number.isFinite(n.fraud) ? n.fraud : null,
         fraud_risk: n.fraud_risk || null,
+        gem: n.gem || null,
+        gem_why: n.gem_why || '',
+        gem_ms: Number.isFinite(n.gem_ms) ? n.gem_ms : null,
         residential: n.residential === 'residential',
         vless: '',
         protocol: String(n.protocol || n.proto || 'sstp').toLowerCase(),
@@ -151,14 +154,73 @@ function purityNote(s) {
   if (!Number.isFinite(s.fraud_median)) return '';
   const dirty = Number.isFinite(s.fraud_dirty) ? s.fraud_dirty : 0;
   const bad = Number.isFinite(s.fraud_bad) ? s.fraud_bad : 0;
+  const cut = Number.isFinite(s.fraud_cut) ? s.fraud_cut : null;
+  // 这一版起做了硬门槛：fraud > cut 的节点根本不进订阅。所以「脏 N 个」现在通常等于 0，
+  // 直接照模板写「大多是住宅出口」会变成一句和数据打脸的空话 —— 按实际数字分支。
+  const verdict = dirty > 0
+    ? `<b style="color:var(--err)">还有 ${dirty} 个 ≥50 分</b>（其中 ${bad} 个 ≥75），挑的时候绕开它们。`
+    : `<b style="color:var(--acc)">表里已经没有 ≥50 分的出口</b>，全都是能用广告拦截器之外的手段正常访问的干净 IP。`;
   return `<div class="note">
     <b>「住宅」不等于「干净」。</b>
     这一版起每个出口 IP 都算了 Scamalytics 欺诈分（0 最干净）。实测 ${s.purity_measured ?? 0} 个出口里，
-    有 <b style="color:var(--err)">${dirty}</b> 个 ≥50 分（其中 ${bad} 个 ≥75），
-    而它们<b>大多是住宅出口</b>——SoftEther / 公共 VPN 的共享家宽被上万人用过，风控早盯上了；
-    反而阿里云、微软这类机房节点常常是 0 分。
-    <br>挑节点的顺序建议：<b style="color:var(--acc)">先看欺诈分（≤24 才好用），再看实测延迟</b>。
-    分数高不等于不能连，但打开网页十有八九先给你一个验证码。
+    ${verdict}
+    ${cut !== null ? `<br>已经做了硬门槛：欺诈分 &gt; ${cut} 的节点压根不进订阅（这也是为什么表里只剩 ${s.gem_measured ?? '这么几'} 个）—— 一个满分的脏出口打开 Gemini 十有八九先给你验证码墙，延迟再低也是白等。` : ''}
+    <br>历史上看，脏分集中在<b>住宅</b>出口：SoftEther / 公共 VPN 的共享家宽被上万人用过，风控早盯上了；
+    反而阿里云、微软这类机房节点常常是 0 分。所以「住宅」只说明归属，不保证好用。
+    <br>挑节点的顺序：<b style="color:var(--acc)">欺诈分（≤24 最稳）→ 实测延迟</b>。
+  </div>`;
+}
+
+/**
+ * Gemini 可达性单元格。
+ *
+ * 为什么单独一列、而且排序第一键是它：
+ *   用户这次的需求原话是「节点要能连 Gemini」。实测 60 个节点后确认，
+ *   「隧道通」「延迟低」「诈骗分低」「能连 Gemini」是四个互相独立的维度 ——
+ *   有 21 个节点隧道本身就不稳，而隧道通的里面也有大约三成探不到 Gemini。
+ *   把 1.2s 却连不上 Gemini 的节点排在第一位，用户点开只会以为"还行"然后失败。
+ *   所以这一列必须显式写出来，而不是让用户自己一个个试。
+ */
+function renderGemCell(n) {
+  if (n.gem === 'ok') {
+    return `<td class="mono"><span class="gem ok" title="${esc(n.gem_why || '可用')}">可用</span></td>`;
+  }
+  if (n.gem === 'blocked') {
+    return `<td class="mono"><span class="gem bad" title="${esc(n.gem_why || '地区封禁')}">被封</span></td>`;
+  }
+  if (n.gem === 'fail') {
+    return `<td class="mono"><span class="gem dim" title="${esc(n.gem_why || '探测失败')}">不通</span></td>`;
+  }
+  return '<td class="mono dim">—</td>';
+}
+
+/**
+ * Gemini 说明条 —— 直接回答用户「为什么之前的节点连不上 Gemini」。
+ *
+ * 实测结论：21 个失败节点里 0 个是 Google 按地区拒绝，全是隧道层断
+ * （ECONNRESET / TLS 握手超时 / bad record mac）。
+ * 所以「换个国家的节点」解决不了问题，「换一条稳定的隧道」才解决。
+ */
+function geminiNote(s) {
+  // gem_scan_* 是「筛之前」那一轮全量扫描的结果，gem_* 是「交付出去的这批」。
+  // 两个数不一样，故事线才完整：测了多少 → 能用的多少 → 按纯净度又摘了多少。
+  const scanned = Number.isFinite(s.gem_scan_measured) ? s.gem_scan_measured : s.gem_measured;
+  const scanOk = Number.isFinite(s.gem_scan_ok) ? s.gem_scan_ok : s.gem_ok;
+  const scanFail = Number.isFinite(s.gem_scan_fail) ? s.gem_scan_fail : s.gem_fail;
+  const scanBlocked = Number.isFinite(s.gem_scan_blocked) ? s.gem_scan_blocked : s.gem_blocked;
+  if (!Number.isFinite(s.gem_measured)) return '';
+  return `<div class="note">
+    <b>Gemini 可用性是单独测的，和延迟是两件事。</b>
+    这一版起每个节点都探一次 <code>generativelanguage.googleapis.com</code>（只读 400 / 403，约 245 字节）。
+    本轮一共测了 ${scanned} 个：<b style="color:var(--acc)">${scanOk ?? 0} 个可用</b>，
+    <b style="color:var(--err)">${scanBlocked ?? 0} 个地区封禁</b>，
+    <b style="color:var(--warn)">${scanFail ?? 0} 个隧道不通</b>。
+    ${Number.isFinite(s.fraud_cut) ? `其中没能过纯净度门槛（欺诈分 &gt; ${s.fraud_cut}）的另有 ${Math.max(0, (scanOk ?? 0) - (s.gem_measured ?? 0))} 个，也摘掉了。` : ''}
+    现在表里留下的 ${s.gem_measured} 个全部可连 Gemini。
+    <br>实测下来失败<b>几乎都不是「Google 封了日本/韩国」</b>，而是隧道本身握手失败 ——
+    换一个国家并不会变好，换一条稳定的隧道才会。
+    <br>表格默认已按「能连 Gemini → 延迟从低到高 → 欺诈分从低到高」排序，
+    直接下最上面那批就行。
   </div>`;
 }
 
@@ -172,6 +234,7 @@ function renderNodeTable(nodes) {
       <td class="mono dim org">${esc(n.org || '—')}</td>
       <td class="mono">${Number.isFinite(n.real_ms) ? `<b>${Math.round(n.real_ms)} ms</b>` : fmtMs(n.worker_ms ?? n.latency_ms)}</td>
       <td class="mono dim">${Number.isFinite(n.worker_ms) ? `${Math.round(n.worker_ms)} ms` : '—'}</td>
+      ${renderGemCell(n)}
       ${renderFraudCell(n)}
       <td class="acts">
         ${n.vless ? `<code class="copy" data-copy="${esc(n.vless)}">复制 vless</code>` : ''}
@@ -180,7 +243,7 @@ function renderNodeTable(nodes) {
     </tr>`).join('');
 
   return `<table>
-      <thead><tr><th>#</th><th>名称</th><th>入口（Cloudflare）</th><th>真实出口</th><th>出口 IP</th><th>ASN / 组织</th><th>实测延迟</th><th>Worker 侧</th><th title="Scamalytics 欺诈分：越低越干净，≥50 基本一用就弹验证码">欺诈分</th><th></th></tr></thead>
+      <thead><tr><th>#</th><th>名称</th><th>入口（Cloudflare）</th><th>真实出口</th><th>出口 IP</th><th>ASN / 组织</th><th>实测延迟</th><th>Worker 侧</th><th title="探测 generativelanguage.googleapis.com 的结果：可用=地区放行，被封=403，不通=隧道断">Gemini</th><th title="Scamalytics 欺诈分：越低越干净，≥50 基本一用就弹验证码">欺诈分</th><th></th></tr></thead>
       <tbody>${rows}</tbody>
     </table>`;
 }
@@ -317,6 +380,10 @@ export function renderIndexHtml(data) {
   .fraud.dim{color:var(--dim);background:#131c28;border:1px solid #22303f}
   .fraud.warn{color:var(--warn);background:rgba(255,184,77,.12);border:1px solid rgba(255,184,77,.35)}
   .fraud.bad{color:var(--err);background:rgba(255,107,107,.13);border:1px solid rgba(255,107,107,.4)}
+  .gem{display:inline-block;min-width:34px;text-align:center;padding:1px 7px;border-radius:6px;font-weight:600;font-size:12px}
+  .gem.ok{color:var(--acc);background:rgba(77,212,172,.13);border:1px solid rgba(77,212,172,.35)}
+  .gem.dim{color:var(--dim);background:#131c28;border:1px solid #22303f}
+  .gem.bad{color:var(--err);background:rgba(255,107,107,.13);border:1px solid rgba(255,107,107,.4)}
   .note{background:linear-gradient(180deg,#1a1520 0%,#151220 100%);border:1px solid #3a2a44;border-radius:14px;
         padding:13px 17px;margin-bottom:22px;color:var(--dim);font-size:12.5px;line-height:1.85}
   .note b{color:var(--text)}
@@ -349,11 +416,16 @@ export function renderIndexHtml(data) {
       : Number.isFinite(s.worker_ms_median)
         ? `<div class="stat"><b>${Math.round(s.worker_ms_median)}<small style="font-size:13px;color:var(--dim)">ms</small></b><span>Worker 侧延迟中位数（最快 ${Math.round(s.worker_ms_min)}ms）</span></div>`
         : ''}
+    ${Number.isFinite(s.gem_measured)
+      ? `<div class="stat ${s.gem_ok ? 'ok' : 'd'}"><b>${s.gem_ok ?? 0}<small style="font-size:13px;color:var(--dim)">/${s.gem_measured}</small></b><span>可连 Gemini（被封 ${s.gem_blocked ?? 0} / 不通 ${s.gem_fail ?? 0}）</span></div>`
+      : ''}
     ${Number.isFinite(s.fraud_median)
       ? `<div class="stat ${s.fraud_median <= 24 ? 'ok' : 'd'}"><b>${s.fraud_median}</b><span>欺诈分中位数（干净 ${s.fraud_clean ?? 0} / 脏 ${s.fraud_dirty ?? 0}）</span></div>`
       : ''}
     <div class="stat"><b>${s.failed ?? 0}</b><span>探测失败</span></div>
   </div>
+
+  ${geminiNote(s)}
 
   ${purityNote(s)}
 

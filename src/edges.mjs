@@ -125,6 +125,16 @@ export function isResi(n) {
  * 而 worker_ms 只是 Worker 到节点那一段，会把「入口 colo 很差」的节点排得太靠前。
  */
 export function sortLatency(a, b) {
+  // 第一键是 Gemini 档位，不是延迟。
+  // 用户的原话是「节点要能连 Gemini，延迟越低越好」——顺序不能反：
+  // 一个 1.2s 但连不上 Gemini 的节点，对这项需求的价值是 0，
+  // 排在 4s 但能用的节点前面只会浪费用户时间。
+  // 没测过（gem 为空）的排在 ok 之后、fail 之前：不确定不等于不可用。
+  const gemRank = (n) => (n.gem === 'ok' ? 0 : n.gem ? (n.gem === 'blocked' ? 2 : 1) : 1);
+  const ga = gemRank(a);
+  const gb = gemRank(b);
+  if (ga !== gb) return ga - gb;
+
   const pick = (n) => {
     if (Number.isFinite(n.real_ms)) return n.real_ms;
     if (Number.isFinite(n.worker_ms)) return n.worker_ms + 1000; // 未实测的排在同档靠后

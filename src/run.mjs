@@ -33,6 +33,7 @@ import { renderIndexHtml } from './render.mjs';
 import { subToken, subUrls, buildVlessNodes } from './sub.mjs';
 import { rankByWorker, sortByWorker } from './workerrank.mjs';
 import { measureReal, applyRealMs } from './realmeas.mjs';
+import { geminiStats } from './gemini.mjs';
 import { probePurityBatch, applyPurity, purityStats } from './purity.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -96,6 +97,19 @@ const CONFIG = {
   // 默认开着 —— 没有这一列，用户在页面上分不出「住宅」和「干净」，会优先选到最脏的那批。
   purityMeasure: Number(args['purity'] || env.IP_AUTO_PURITY || 1),
   purityConcurrency: Number(args['purity-concurrency'] || env.IP_AUTO_PURITY_CONCURRENCY || 4),
+  // 只要「能连 Gemini」的节点。
+  // 默认开：用户拿这批节点就是为了用 Gemini，连不上的留在订阅里只会让他一个个试错。
+  // 设成 0 可以保留全部（例如以后想同时服务普通上网场景）。
+  gemOnly: Number(args['gem-only'] || env.IP_AUTO_GEM_ONLY || 1),
+  // 顺带把「隧道测不通」的节点也摘掉 —— real_ms 为空说明客户端连上去也没反应。
+  dropDead: Number(args['drop-dead'] || env.IP_AUTO_DROP_DEAD || 1),
+  // 纯净度硬门槛（欺诈分上限）。用户要求「IP 要纯净」，而欺诈分 100 的出口
+  // 打开 Gemini 十有八九直接是验证码墙 —— 那种节点延迟再低也没意义。
+  // 0 = 不限。默认 49（干净 + 一般），数量不够时自动放宽到 74，见 7.6 的 fallback。
+  maxFraud: Number(args['max-fraud'] || env.IP_AUTO_MAX_FRAUD || 49),
+  // 延迟上限（ms），0 = 不限。用户要求「延迟越低越好」，但硬砍会把可用节点砍到个位数，
+  // 所以默认只按「能不能用」筛，延迟交给排序。
+  maxRealMs: Number(args['max-real-ms'] || env.IP_AUTO_MAX_REAL_MS || 0),
 };
 
 const proxy = CONFIG.proxyRaw ? parseProxy(CONFIG.proxyRaw) : null;
@@ -389,27 +403,73 @@ async function main() {
         // 有 real_ms 的节点按它排；没测到的留在原相对位置（applyRealMs 只写命中的）
         available.sort(sortLatency);
         for (const g of Object.values(countries)) g.nodes.sort(sortLatency);
-        if (Array.isArray(data.vless_nodes)) {
-          const byReal = new Map(real.flat.filter((x) => Number.isFinite(x.real_ms)).map((x) => [x.real, x.real_ms]));
-          for (const v of data.vless_nodes) {
-            const ms = byReal.get(v.real);
-            if (Number.isFinite(ms)) v.real_ms = ms;
+
+        // 7.6) 按「能不能真用」筛一遍。
+        //      这是用户这次需求的核心：他要的是「能连 Gemini 的节点」，不是「隧道能握手的节点」。
+        //      实测 60 个里 21 个隧道本身就断、另有约三成探不到 Gemini ——
+        //      把它们留在订阅里，客户端测速会先连它们，用户看到的就是「连不上 Gemini」。
+        //
+        //      注意顺序：必须是「先测完、再筛」，不能先筛后测 ——
+        //      筛掉的节点如果本来就是唯一能用的那条线路，页面会变成空表。
+        // 筛之前先记一份「这一轮一共测出多少」，页面说明条要用它讲故事。
+        // 筛完的 gem_ok/gem_fail 反映的是「交付出去的这批」，两者含义不同，不能混。
+        const gemScan = geminiStats(available);
+        Object.assign(data.stats, {
+          gem_scan_measured: gemScan.gem_measured,
+          gem_scan_ok: gemScan.gem_ok,
+          gem_scan_blocked: gemScan.gem_blocked,
+          gem_scan_fail: gemScan.gem_fail,
+        });
+
+        const before = available.length;
+        const keep = new Set();
+        for (const n of available) {
+          if (CONFIG.gemOnly && n.gem !== 'ok') continue;
+          if (CONFIG.dropDead && !Number.isFinite(n.real_ms)) continue;
+          if (CONFIG.maxRealMs > 0 && Number.isFinite(n.real_ms) && n.real_ms > CONFIG.maxRealMs) continue;
+          keep.add(n);
+        }
+        if (keep.size && keep.size !== before) {
+          const kept = available.filter((n) => keep.has(n));
+          available.length = 0;
+          available.push(...kept);
+          // countries 是分组视图，必须跟着删，否则页面上的国家卡片会显示已删节点
+          for (const g of Object.values(countries)) {
+            g.nodes = g.nodes.filter((n) => keep.has(n));
           }
-          data.vless_nodes.sort((a, b) => {
-            const f = (x) => (Number.isFinite(x.real_ms) ? x.real_ms : 1e9);
-            return f(a) - f(b);
-          });
+          for (const code of Object.keys(countries)) {
+            const g = countries[code];
+            if (!g.nodes.length) { delete countries[code]; continue; }
+            g.count = g.nodes.length;
+            g.residential = g.nodes.filter((n) => n.residential === 'residential').length;
+            g.datacenter = g.nodes.filter((n) => n.residential === 'datacenter').length;
+            const wl = g.nodes.map((n) => n.worker_ms).filter((v) => Number.isFinite(v)).sort((a, b) => a - b);
+            g.worker_ms_median = wl.length ? wl[Math.floor((wl.length - 1) / 2)] : null;
+            g.worker_ms_min = wl.length ? wl[0] : null;
+          }
+          data.stats.success = available.length;
+          data.stats.countries = Object.keys(countries).length;
+          data.stats.residential = available.filter((n) => n.residential === 'residential').length;
+          data.stats.datacenter = available.filter((n) => n.residential === 'datacenter').length;
+          log(
+            `[filter] 只保留「能连 Gemini 且隧道可用」的节点：${before} → ${available.length}` +
+              `（摘掉 ${before - available.length} 个）`
+          );
+        } else if (!keep.size) {
+          // 一个都不剩说明这一轮探测整体失败（网络抖动/管理员密码变了），
+          // 此时保留全部节点比交空订阅更安全 —— 用户还能自己挑。
+          log(`[filter] 没有节点同时满足「Gemini 可用 + 隧道可用」，本轮不筛（保留 ${before} 个）`);
         }
 
-        // 重算 nodesText / vless_nodes / index.html，让顺序真的生效
+        // 重算 nodesText / vless_nodes / index.html，让顺序和筛除都生效。
+        // buildVlessNodes 会从 countries[].nodes 重建，real_ms / gem / fraud 都在
+        // 同一批对象引用上（applyRealMs / applyPurity 是就地改的），所以不需要再手工回填。
         const nodesText2 = buildNodesText(data, edgeHosts);
         data.vless_nodes = buildVlessNodes(data, { host: CONFIG.subHost, uuid: CONFIG.subUuid, edgeHosts });
-        // buildVlessNodes 会丢 real_ms（它是从 countries[].nodes 重建的），回填一次
-        const byReal2 = new Map(real.flat.filter((x) => Number.isFinite(x.real_ms)).map((x) => [x.real, x.real_ms]));
-        for (const v of data.vless_nodes) {
-          const ms = byReal2.get(v.real);
-          if (Number.isFinite(ms)) v.real_ms = ms;
-        }
+        Object.assign(data.stats, geminiStats(available));
+        log(
+          `[gem] 可连 Gemini ${data.stats.gem_ok}/${data.stats.gem_measured}（地区封 ${data.stats.gem_blocked} / 隧道不通 ${data.stats.gem_fail}）`
+        );
         fs.writeFileSync(path.join(CONFIG.publicDir, 'nodes.txt'), nodesText2, 'utf8');
         fs.writeFileSync(path.join(CONFIG.publicDir, 'data.json'), JSON.stringify(data, null, 1), 'utf8');
         fs.writeFileSync(path.join(CONFIG.publicDir, 'index.html'), renderIndexHtml(data), 'utf8');
@@ -475,6 +535,109 @@ async function main() {
     }
   }
 
+  // 7.8) 纯净度硬门槛 —— 用户要求「IP 要纯净」，这一条是唯一能兑现的地方。
+  //
+  //      为什么必须放在 7.7 之后：fraud 分是 7.7 才拿到的，之前没有任何依据可筛。
+  //      为什么要有 fallback：欺诈分高的节点占了不少（60 个里 21 个 ≥50），
+  //      一刀切到 49 分会把可用集合砍到个位数，用户反而没得选。
+  //      所以做成三档：≤49 → 不够 8 个就放宽到 ≤74 → 再不够就完全不筛（只在页面上标色）。
+  if (CONFIG.maxFraud > 0 && available.length) {
+    const bands = [CONFIG.maxFraud, 74, 100];
+    let chosen = null;
+    let kept = null;
+    for (const cap of bands) {
+      // 关键细节：第一档（通常是 49）**不放过 fraud 未知的节点**。
+      // 上一轮就是这么漏的 —— 那批出口里有 3 个 Scamalytics 当时查不到（超时），
+      // 被当成「没测过 = 不算脏」留了下来，事后补查发现其中一个正好是满分 100。
+      // 用「未知」当免死金牌，等于把最脏的那批用一个网络抖动就放进门。
+      // 只有放宽到 74 分那一档时才把未知的算进来（那时说明干净的实在不够用）。
+      const cand = available.filter((n) =>
+        Number.isFinite(n.fraud) ? n.fraud <= cap : cap >= 74
+      );
+      if (cand.length >= Math.min(8, available.length)) { chosen = cap; kept = cand; break; }
+    }
+    if (chosen !== null && kept && kept.length < available.length) {
+      const keptSet = new Set(kept);
+      const dropped = available.filter((n) => !keptSet.has(n));
+      available.length = 0;
+      available.push(...kept);
+      for (const g of Object.values(countries)) g.nodes = g.nodes.filter((n) => keptSet.has(n));
+      for (const code of Object.keys(countries)) {
+        const g = countries[code];
+        if (!g.nodes.length) { delete countries[code]; continue; }
+        g.count = g.nodes.length;
+        g.residential = g.nodes.filter((n) => n.residential === 'residential').length;
+        g.datacenter = g.nodes.filter((n) => n.residential === 'datacenter').length;
+      }
+      available.sort(sortLatency);
+      for (const g of Object.values(countries)) g.nodes.sort(sortLatency);
+      data.stats.success = available.length;
+      data.stats.countries = Object.keys(countries).length;
+      data.stats.residential = available.filter((n) => n.residential === 'residential').length;
+      data.stats.datacenter = available.filter((n) => n.residential === 'datacenter').length;
+      data.stats.fraud_cut = chosen;
+      const worst = dropped.slice().sort((a, b) => (b.fraud || 0) - (a.fraud || 0))[0] || {};
+      log(
+        `[filter] 纯净度门槛 ≤${chosen} 分：摘掉 ${dropped.length} 个脏出口，剩 ${available.length} 个` +
+          `（最脏的一个是 ${worst.real_ip || worst.exit_ip || '—'} 欺诈分 ${worst.fraud ?? '?'}）`
+      );
+    }
+    const nodesText3 = buildNodesText(data, edgeHosts);
+    data.vless_nodes = buildVlessNodes(data, { host: CONFIG.subHost, uuid: CONFIG.subUuid, edgeHosts });
+    Object.assign(data.stats, purityStats(available));
+    Object.assign(data.stats, geminiStats(available));
+    fs.writeFileSync(path.join(CONFIG.publicDir, 'nodes.txt'), nodesText3, 'utf8');
+    fs.writeFileSync(path.join(CONFIG.publicDir, 'data.json'), JSON.stringify(data, null, 1), 'utf8');
+    fs.writeFileSync(path.join(CONFIG.publicDir, 'index.html'), renderIndexHtml(data), 'utf8');
+    fs.writeFileSync(path.join(CONFIG.publicDir, 'subscription.txt'), buildSimpleSubscription(available), 'utf8');
+    log('[filter] 已按「Gemini 可用 + 隧道可用 + 纯净」重写 nodes.txt / 订阅 / 页面');
+  }
+
+  // 7.9) 延迟尾部剔除 —— 用户原话「延迟越低越好」。
+  //
+  //      为什么不是直接 maxRealMs 硬砍：4s 以上的节点不是「不能用」，只是排在队尾；
+  //      网络抖动的那天整批都可能超过 4s，一刀切会把订阅砍空。
+  //      所以只在「砍完还剩 ≥8 个」时才动手，且只砍最慢的那一截。
+  //      和 7.8 的关系：纯净度先筛（决定「能不能干净地用」），延迟后筛（决定「顺不顺手」），
+  //      顺序不能反 —— 反了会先丢掉一批干净但慢的节点，纯净度门槛就没得选了。
+  if (CONFIG.maxRealMs > 0 && available.length) {
+    const cap = CONFIG.maxRealMs;
+    const fast = available.filter((n) => !Number.isFinite(n.real_ms) || n.real_ms <= cap);
+    if (fast.length >= 8 && fast.length < available.length) {
+      const keptSet = new Set(fast);
+      available.length = 0;
+      available.push(...fast);
+      for (const code of Object.keys(countries)) {
+        const g = countries[code];
+        g.nodes = g.nodes.filter((n) => keptSet.has(n));
+        if (!g.nodes.length) { delete countries[code]; continue; }
+        g.count = g.nodes.length;
+        g.residential = g.nodes.filter((n) => n.residential === 'residential').length;
+        g.datacenter = g.nodes.filter((n) => n.residential === 'datacenter').length;
+      }
+      available.sort(sortLatency);
+      for (const g of Object.values(countries)) g.nodes.sort(sortLatency);
+      Object.assign(data.stats, {
+        success: available.length,
+        countries: Object.keys(countries).length,
+        residential: available.filter((n) => n.residential === 'residential').length,
+        datacenter: available.filter((n) => n.residential === 'datacenter').length,
+        real_ms_cut: cap,
+      });
+      log(`[filter] 延迟尾部剔除 >${cap}ms：剩 ${available.length} 个，最慢 ${Math.round(Math.max(...available.map((n) => n.real_ms)))}ms`);
+      const nodesText4 = buildNodesText(data, edgeHosts);
+      data.vless_nodes = buildVlessNodes(data, { host: CONFIG.subHost, uuid: CONFIG.subUuid, edgeHosts });
+      Object.assign(data.stats, purityStats(available));
+      Object.assign(data.stats, geminiStats(available));
+      fs.writeFileSync(path.join(CONFIG.publicDir, 'nodes.txt'), nodesText4, 'utf8');
+      fs.writeFileSync(path.join(CONFIG.publicDir, 'data.json'), JSON.stringify(data, null, 1), 'utf8');
+      fs.writeFileSync(path.join(CONFIG.publicDir, 'index.html'), renderIndexHtml(data), 'utf8');
+      fs.writeFileSync(path.join(CONFIG.publicDir, 'subscription.txt'), buildSimpleSubscription(available), 'utf8');
+    } else {
+      log(`[filter] 延迟门槛 ${cap}ms 会砍到 ${fast.length} 个（<8），本轮不砍尾巴`);
+    }
+  }
+
 
   // 8) 运行快照（便于看历史）
   const logsDir = path.join(ROOT, 'logs');
@@ -494,7 +657,7 @@ async function main() {
   log('===== 完成 =====');
   log(`产物目录 ${CONFIG.publicDir}`);
   log(`  data.json        ${data.stats.success} 个可用节点`);
-  log(`  nodes.txt        ${nodesText.split('\n').filter(Boolean).length} 行订阅（edgetunnel 自定义优选 IP 用这个）`);
+  log(`  nodes.txt        ${fs.readFileSync(path.join(CONFIG.publicDir, 'nodes.txt'), 'utf8').split('\n').filter(Boolean).length} 行订阅（edgetunnel 自定义优选 IP 用这个）`);
   log(`  index.html       本地站点 index.html（概览页）`);
   log(`  subscription.txt 纯 sstp:// 列表`);
   if (CONFIG.nodesUrl) log(`  订阅地址 ${CONFIG.nodesUrl}`);
