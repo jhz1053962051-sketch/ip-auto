@@ -116,17 +116,48 @@ export async function probeVless(vless, { port, timeoutMs = 30000, configDir = n
 
 /**
  * 带重试的探测。地区封禁不重试（403 是确定的）。
+ *
+ * ## 判据是「多数表决」，不是「过一次就放行」
+ * 最早写的是「attempts 次里成功一次就算过」，理由是「单次失败不能判死」。
+ * 但 2026-12-03 复测打脸：`新加坡-机房-02` 0/5、`日本-住宅-03` 2/5 都过了那一关，
+ * 然后用户拿到的订阅里它们连不上。一次成败没有信息量，通过率才有。
+ *
+ * 所以：打到 `attempts` 次为止，只要 `ok` 的次数过半就提前放行；
+ * 打满后按 `ok > attempts/2` 判定。默认 `attempts=3`（2/3 通 = 稳定可用，
+ * 1/3 通 = 有一半以上概率连不上，不值得放进订阅）。
+ *
  * @param {string} vless
  * @param {{port:number, attempts?:number, timeoutMs?:number, log?:Function}} opt
+ * @returns {{ok:boolean, blocked?:boolean, note:string, ms:number|null, pass:number, total:number}}
  */
-export async function probeVlessRetry(vless, { port, attempts = 2, timeoutMs = 30000, log = null } = {}) {
+export async function probeVlessRetry(vless, { port, attempts = 3, timeoutMs = 30000, log = null } = {}) {
+  const total = Math.max(1, attempts);
+  const need = Math.floor(total / 2) + 1; // 过半
+  let pass = 0;
   let last = null;
-  for (let a = 1; a <= attempts; a++) {
+  const times = [];
+  for (let a = 1; a <= total; a++) {
     const r = await probeVless(vless, { port, timeoutMs });
-    if (r.ok) { last = { ...r, attempt: a }; break; }
-    last = { ...r, attempt: a };
-    if (r.blocked) break;
+    last = r;
+    if (r.ok) {
+      pass++;
+      if (r.ms) times.push(r.ms);
+      // 已经过半，剩下的次数不用打了
+      if (pass >= need) break;
+    } else if (r.blocked) {
+      // 地区封禁是确定结论，再打也是 403
+      break;
+    }
+    // 剩下的次数打满也过不了半 → 提前收工
+    const left = total - a;
+    if (pass + left < need) break;
   }
-  if (log && last?.ok && last.attempt > 1) log(`  （第 ${last.attempt} 次才通）`);
-  return last;
+  const ok = pass >= need;
+  times.sort((x, y) => x - y);
+  const med = times.length ? times[Math.floor(times.length / 2)] : null;
+  const note = ok
+    ? `${pass}/${total} 通（中位 ${med}ms）`
+    : `${pass}/${total} 通${last?.blocked ? ' · 地区封禁' : ''}${last?.note ? ' · ' + last.note : ''}`;
+  if (log && pass > 0 && pass < need) log(`  （${pass}/${total} 通，不足半数）`);
+  return { ok, blocked: !!last?.blocked, note, ms: med, pass, total };
 }

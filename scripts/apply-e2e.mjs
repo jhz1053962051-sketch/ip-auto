@@ -15,7 +15,7 @@
  * 用法：
  *   node scripts/apply-e2e.mjs                 # 验全部，摘掉不过的
  *   node scripts/apply-e2e.mjs --dry-run       # 只报告，不改产物
- *   node scripts/apply-e2e.mjs --attempts 3    # 宽容一点
+ *   node scripts/apply-e2e.mjs --attempts 5    # 更严（5 次里要 3 次通）
  *   node scripts/apply-e2e.mjs --min-keep 6    # 摘完少于 6 个就整体放弃（说明网络整体坏了）
  */
 import fs from 'node:fs';
@@ -45,7 +45,7 @@ function argsOf(argv) {
 const args = argsOf(process.argv.slice(2));
 const DATA = path.resolve(ROOT, args.data || 'public/data.json');
 const DRY = !!args['dry-run'];
-const ATTEMPTS = Number(args.attempts || 2);
+const ATTEMPTS = Number(args.attempts || 3);
 const MIN_KEEP = Number(args['min-keep'] || 6);
 const BASE_PORT = Number(args['base-port'] || 13900);
 
@@ -56,7 +56,7 @@ if (!vnodes.length) {
   process.exit(1);
 }
 
-console.log(`[e2e] 用真实 Xray 逐节点验 Gemini：${vnodes.length} 个（每节点最多 ${ATTEMPTS} 次）\n`);
+console.log(`[e2e] 用真实 Xray 逐节点验 Gemini：${vnodes.length} 个（每节点打 ${ATTEMPTS} 次、过半才算通）\n`);
 
 const results = [];
 for (let i = 0; i < vnodes.length; i++) {
