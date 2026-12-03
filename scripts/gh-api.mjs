@@ -3,7 +3,9 @@ import { httpRequest } from '../src/http.mjs';
 
 const TOK = fs.readFileSync('logs/gh-token', 'utf8').trim();
 const REPO = 'jhz1053962051-sketch/ip-auto';
-const proxy = { host: '127.0.0.1', port: 7897 };
+// 直连。2026-12-03 起 7897 对 api.github.com 已不通（连上就 502 / 超时），
+// 而 api.github.com 直连是 200 —— 别再加 proxy。
+const proxy = null;
 
 async function api(path, opts = {}) {
   const r = await httpRequest(`https://api.github.com${path}`, {

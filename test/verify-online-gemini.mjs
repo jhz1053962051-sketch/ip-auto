@@ -44,7 +44,13 @@ check('节点全部 gem=ok', dj.available.every((n) => n.gem === 'ok'), `${dj.av
 check('节点欺诈分全 ≤49', dj.available.every((n) => !Number.isFinite(n.fraud) ? false : n.fraud <= 49), '硬门槛生效');
 check('vless_nodes 数量一致', dj.vless_nodes.length === dj.available.length, `${dj.vless_nodes.length} vs ${dj.available.length}`);
 
-const sub = await get(`${SITE}/sub`, { connectIp: EDGE, headers: { 'User-Agent': 'v2rayN/6.31' } });
+// 订阅地址必须带 token：edgetunnel 对不带 token 的 /sub 直接走静态兜底，
+// 返回的是主机自己的 nginx 欢迎页（613 字节）—— 看起来像「订阅空了」，其实只是没授权。
+const tokenMatch = idx.body.match(/\/sub\?token=([a-f0-9]+)/);
+check('页面带订阅 token', Boolean(tokenMatch), tokenMatch ? tokenMatch[1].slice(0, 8) + '…' : '未找到');
+
+const subUrl = `https://ipauto-edge.pages.dev/sub?token=${tokenMatch[1]}`;
+const sub = await get(subUrl, { connectIp: EDGE, headers: { 'User-Agent': 'v2rayN/6.31' } });
 let body = sub.body.trim();
 if (!body.includes('vless://')) {
   try { body = Buffer.from(body, 'base64').toString('utf8'); } catch {}
