@@ -1,29 +1,35 @@
 {
- "at": "2026-12-03T02:15:00.195Z",
+ "at": "2026-12-04T04:19:08.209Z",
  "stats": {
-  "raw_rows": 96,
+  "raw_rows": 95,
   "sstp_nodes": 73,
-  "checked": 1152,
-  "success": 51,
-  "failed": 1101,
-  "residential": 45,
-  "datacenter": 6,
+  "checked": 1119,
+  "success": 50,
+  "failed": 1057,
+  "residential": 43,
+  "datacenter": 7,
   "countries": 3,
-  "proxy_candidates": 547,
-  "proxy_alive": 58,
-  "proxy_matched": 15,
-  "worker_ranked": 51,
-  "worker_rank_failed": 9,
-  "worker_ms_median": 3619,
-  "worker_ms_min": 915,
-  "purity_measured": 51,
-  "fraud_median": 8,
-  "fraud_clean": 28,
-  "fraud_dirty": 16,
-  "fraud_bad": 11
+  "proxy_candidates": 534,
+  "proxy_alive": 64,
+  "proxy_matched": 22,
+  "worker_ranked": 62,
+  "worker_rank_failed": 11,
+  "worker_ms_median": 3710,
+  "worker_ms_min": 899,
+  "purity_measured": 50,
+  "fraud_median": 3,
+  "fraud_clean": 48,
+  "fraud_dirty": 0,
+  "fraud_bad": 0,
+  "fraud_cut": 49,
+  "gem_measured": 0,
+  "gem_ok": 0,
+  "gem_blocked": 0,
+  "gem_fail": 0,
+  "gem_unknown": 50
  },
- "probe_ms": 76301,
- "total_ms": 527419,
+ "probe_ms": 61279,
+ "total_ms": 574727,
  "countries": [
   "JP",
   "KR",
@@ -32,104 +38,104 @@
  "proxy": null,
  "failed": [
   {
-   "host": "vpn495179031.opengw.net",
-   "port": 1426,
+   "host": "vpn570604960.opengw.net",
+   "port": 1868,
    "error": "连接已被对端关闭"
   },
   {
-   "host": "vpn960273320.opengw.net",
-   "port": 1571,
+   "host": "vpn610596269.opengw.net",
+   "port": 995,
+   "error": "连接 vpn610596269.opengw.net:995 超时"
+  },
+  {
+   "host": "vpn157021948.opengw.net",
+   "port": 1355,
+   "error": "连接 vpn157021948.opengw.net:1355 超时"
+  },
+  {
+   "host": "vpn531350795.opengw.net",
+   "port": 995,
+   "error": "连接 vpn531350795.opengw.net:995 超时"
+  },
+  {
+   "host": "vpn529648607.opengw.net",
+   "port": 1811,
+   "error": "连接 vpn529648607.opengw.net:1811 超时"
+  },
+  {
+   "host": "vpn710141337.opengw.net",
+   "port": 1289,
+   "error": "隧道内 TCP 握手超时"
+  },
+  {
+   "host": "vpn571059552.opengw.net",
+   "port": 1747,
+   "error": "连接 vpn571059552.opengw.net:1747 超时"
+  },
+  {
+   "host": "vpn297458985.opengw.net",
+   "port": 1855,
+   "error": "连接 vpn297458985.opengw.net:1855 超时"
+  },
+  {
+   "host": "vpn451752131.opengw.net",
+   "port": 1302,
+   "error": "连接 vpn451752131.opengw.net:1302 超时"
+  },
+  {
+   "host": "vpn346106531.opengw.net",
+   "port": 1756,
+   "error": "连接 vpn346106531.opengw.net:1756 超时"
+  },
+  {
+   "host": "vpn846219528.opengw.net",
+   "port": 1889,
+   "error": "隧道内 TCP 握手超时"
+  },
+  {
+   "host": "vpn142719343.opengw.net",
+   "port": 1398,
    "error": "连接已被对端关闭"
   },
   {
-   "host": "vpn633946009.opengw.net",
-   "port": 1353,
-   "error": "连接 vpn633946009.opengw.net:1353 超时"
+   "host": "vpn413727161.opengw.net",
+   "port": 1775,
+   "error": "连接已被对端关闭"
   },
   {
-   "host": "vpn974047537.opengw.net",
-   "port": 995,
-   "error": "连接 vpn974047537.opengw.net:995 超时"
+   "host": "vpn311904526.opengw.net",
+   "port": 1377,
+   "error": "连接 vpn311904526.opengw.net:1377 超时"
   },
   {
-   "host": "vpn890613352.opengw.net",
-   "port": 995,
-   "error": "隧道内 TCP 握手超时"
+   "host": "public-vpn-242.opengw.net",
+   "port": 443,
+   "error": "连接已被对端关闭"
   },
   {
-   "host": "vpn587535377.opengw.net",
-   "port": 995,
-   "error": "连接 vpn587535377.opengw.net:995 超时"
+   "host": "51.79.173.71",
+   "port": 443,
+   "error": "CONNECT 响应异常: "
   },
   {
-   "host": "vpn438652722.opengw.net",
-   "port": 1947,
-   "error": "连接 vpn438652722.opengw.net:1947 超时"
+   "host": "51.79.173.71",
+   "port": 443,
+   "error": "代理握手超时"
   },
   {
-   "host": "vpn590642806.opengw.net",
-   "port": 1918,
-   "error": "连接 vpn590642806.opengw.net:1918 超时"
+   "host": "23.106.249.34",
+   "port": 21125,
+   "error": "CONNECT 响应异常: "
   },
   {
-   "host": "vpn172725659.opengw.net",
-   "port": 1419,
-   "error": "隧道内 TCP 握手超时"
+   "host": "23.106.249.34",
+   "port": 21125,
+   "error": "代理握手超时"
   },
   {
-   "host": "vpn543642463.opengw.net",
-   "port": 1875,
-   "error": "连接 vpn543642463.opengw.net:1875 超时"
-  },
-  {
-   "host": "vpn965634273.opengw.net",
-   "port": 1702,
-   "error": "隧道内 TCP 握手超时"
-  },
-  {
-   "host": "vpn636051265.opengw.net",
-   "port": 1595,
-   "error": "连接 vpn636051265.opengw.net:1595 超时"
-  },
-  {
-   "host": "vpn108030929.opengw.net",
-   "port": 1940,
-   "error": "连接 vpn108030929.opengw.net:1940 超时"
-  },
-  {
-   "host": "vpn986495248.opengw.net",
-   "port": 1549,
-   "error": "连接 vpn986495248.opengw.net:1549 超时"
-  },
-  {
-   "host": "vpn388409291.opengw.net",
-   "port": 1938,
-   "error": "连接 vpn388409291.opengw.net:1938 超时"
-  },
-  {
-   "host": "vpn561111766.opengw.net",
-   "port": 995,
-   "error": "连接 vpn561111766.opengw.net:995 超时"
-  },
-  {
-   "host": "vpn587729045.opengw.net",
-   "port": 1871,
-   "error": "连接 vpn587729045.opengw.net:1871 超时"
-  },
-  {
-   "host": "vpn981010701.opengw.net",
-   "port": 1280,
-   "error": "连接 vpn981010701.opengw.net:1280 超时"
-  },
-  {
-   "host": "vpn316613129.opengw.net",
-   "port": 995,
-   "error": "连接 vpn316613129.opengw.net:995 超时"
-  },
-  {
-   "host": "vpn901037916.opengw.net",
-   "port": 1660,
-   "error": "连接 vpn901037916.opengw.net:1660 超时"
+   "host": "23.106.249.54",
+   "port": 6550,
+   "error": "CONNECT 响应异常: "
   }
  ]
 }

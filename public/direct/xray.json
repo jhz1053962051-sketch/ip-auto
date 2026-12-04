@@ -52,6 +52,16 @@
         "auth": "noauth",
         "udp": false
       }
+    },
+    {
+      "tag": "in-5",
+      "listen": "127.0.0.1",
+      "port": 10805,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": false
+      }
     }
   ],
   "outbounds": [
@@ -77,8 +87,8 @@
       "settings": {
         "servers": [
           {
-            "address": "8.213.151.128",
-            "port": 3128
+            "address": "180.34.95.17",
+            "port": 8080
           }
         ]
       }
@@ -89,8 +99,8 @@
       "settings": {
         "servers": [
           {
-            "address": "4.144.146.21",
-            "port": 80
+            "address": "8.213.151.128",
+            "port": 3128
           }
         ]
       }
@@ -101,7 +111,7 @@
       "settings": {
         "servers": [
           {
-            "address": "59.15.44.65",
+            "address": "168.138.202.218",
             "port": 3128
           }
         ]
@@ -113,8 +123,20 @@
       "settings": {
         "servers": [
           {
-            "address": "68.183.226.190",
-            "port": 9090
+            "address": "220.93.174.187",
+            "port": 3128
+          }
+        ]
+      }
+    },
+    {
+      "tag": "p5",
+      "protocol": "http",
+      "settings": {
+        "servers": [
+          {
+            "address": "43.128.144.133",
+            "port": 18080
           }
         ]
       }
@@ -157,6 +179,13 @@
           "in-4"
         ],
         "outboundTag": "p4"
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "in-5"
+        ],
+        "outboundTag": "p5"
       }
     ]
   }

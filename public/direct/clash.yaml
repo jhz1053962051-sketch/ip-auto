@@ -7,30 +7,35 @@ mode: rule
 log-level: info
 
 proxies:
-  - name: "JP-机房-214ms-8.209.255.13"
+  - name: "JP-机房-634ms-8.209.255.13"
     type: http
     server: 8.209.255.13
     port: 3128
 
-  - name: "KR-机房-264ms-8.213.151.128"
+  - name: "JP-住宅-649ms-180.34.95.17"
+    type: http
+    server: 180.34.95.17
+    port: 8080
+
+  - name: "KR-机房-704ms-8.213.151.128"
     type: http
     server: 8.213.151.128
     port: 3128
 
-  - name: "SG-机房-287ms-4.144.146.21"
+  - name: "JP-机房-1062ms-168.138.202.218"
     type: http
-    server: 4.144.146.21
-    port: 80
-
-  - name: "KR-机房-354ms-59.15.44.65"
-    type: http
-    server: 59.15.44.65
+    server: 168.138.202.218
     port: 3128
 
-  - name: "SG-机房-1464ms-68.183.226.190"
+  - name: "KR-住宅-1596ms-220.93.174.187"
     type: http
-    server: 68.183.226.190
-    port: 9090
+    server: 220.93.174.187
+    port: 3128
+
+  - name: "KR-机房-1924ms-43.128.144.133"
+    type: http
+    server: 43.128.144.133
+    port: 18080
 
 proxy-groups:
   - name: "最快"
@@ -39,34 +44,30 @@ proxy-groups:
     interval: 300
     tolerance: 60
     proxies:
-      - "JP-机房-214ms-8.209.255.13"
-      - "KR-机房-264ms-8.213.151.128"
-      - "SG-机房-287ms-4.144.146.21"
-      - "KR-机房-354ms-59.15.44.65"
-      - "SG-机房-1464ms-68.183.226.190"
+      - "JP-机房-634ms-8.209.255.13"
+      - "JP-住宅-649ms-180.34.95.17"
+      - "KR-机房-704ms-8.213.151.128"
+      - "JP-机房-1062ms-168.138.202.218"
+      - "KR-住宅-1596ms-220.93.174.187"
+      - "KR-机房-1924ms-43.128.144.133"
 
   - name: "JP"
     type: url-test
     url: "http://www.gstatic.com/generate_204"
     interval: 300
     proxies:
-      - "JP-机房-214ms-8.209.255.13"
+      - "JP-机房-634ms-8.209.255.13"
+      - "JP-住宅-649ms-180.34.95.17"
+      - "JP-机房-1062ms-168.138.202.218"
 
   - name: "KR"
     type: url-test
     url: "http://www.gstatic.com/generate_204"
     interval: 300
     proxies:
-      - "KR-机房-264ms-8.213.151.128"
-      - "KR-机房-354ms-59.15.44.65"
-
-  - name: "SG"
-    type: url-test
-    url: "http://www.gstatic.com/generate_204"
-    interval: 300
-    proxies:
-      - "SG-机房-287ms-4.144.146.21"
-      - "SG-机房-1464ms-68.183.226.190"
+      - "KR-机房-704ms-8.213.151.128"
+      - "KR-住宅-1596ms-220.93.174.187"
+      - "KR-机房-1924ms-43.128.144.133"
 
 rules:
   - MATCH,最快
