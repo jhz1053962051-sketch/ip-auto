@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T04:53:24.905Z",
+ "generated_at": "2026-12-05T04:54:05.024Z",
  "nodes": [
   {
    "cc": "JP",
@@ -8,7 +8,7 @@
    "port": 3128,
    "user": null,
    "pass": null,
-   "direct_ms": 226,
+   "direct_ms": 236,
    "exitIp": "8.209.255.13",
    "loc": "JP",
    "country": "Japan",
@@ -26,7 +26,7 @@
    "port": 80,
    "user": null,
    "pass": null,
-   "direct_ms": 301,
+   "direct_ms": 295,
    "exitIp": "23.98.123.27",
    "loc": "SG",
    "country": "Singapore",
@@ -38,21 +38,21 @@
    "residential": "datacenter"
   },
   {
-   "cc": "KR",
+   "cc": "JP",
    "proto": "http",
-   "host": "8.213.151.128",
-   "port": 3128,
+   "host": "158.101.152.7",
+   "port": 7890,
    "user": null,
    "pass": null,
-   "direct_ms": 328,
-   "exitIp": "8.213.151.128",
-   "loc": "KR",
-   "country": "South Korea",
-   "country_code": "KR",
-   "city": "Seoul",
-   "org": "Alibaba.com Singapore E-Commerce Private Limited",
-   "asn": "AS45102",
-   "asn_name": "Alibaba (US) Technology Co., Ltd.",
+   "direct_ms": 2078,
+   "exitIp": "158.101.152.7",
+   "loc": "JP",
+   "country": "Japan",
+   "country_code": "JP",
+   "city": "Tokyo",
+   "org": "Oracle Cloud Infrastructure (ap-tokyo-1)",
+   "asn": "AS31898",
+   "asn_name": "Oracle Corporation",
    "residential": "datacenter"
   },
   {
@@ -62,7 +62,7 @@
    "port": 18080,
    "user": null,
    "pass": null,
-   "direct_ms": 938,
+   "direct_ms": 2209,
    "exitIp": "43.128.144.133",
    "loc": "KR",
    "country": "South Korea",
@@ -72,24 +72,6 @@
    "asn": "AS132203",
    "asn_name": "Tencent Building, Kejizhongyi Avenue",
    "residential": "datacenter"
-  },
-  {
-   "cc": "JP",
-   "proto": "http",
-   "host": "180.34.95.17",
-   "port": 8080,
-   "user": null,
-   "pass": null,
-   "direct_ms": 1915,
-   "exitIp": "180.34.95.17",
-   "loc": "JP",
-   "country": "Japan",
-   "country_code": "JP",
-   "city": "Yokohama",
-   "org": "Open Computer Network",
-   "asn": "AS4713",
-   "asn_name": "NTT DOCOMO BUSINESS,Inc.",
-   "residential": "residential"
   }
  ]
 }
