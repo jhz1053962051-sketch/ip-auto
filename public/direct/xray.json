@@ -32,16 +32,6 @@
         "auth": "noauth",
         "udp": false
       }
-    },
-    {
-      "tag": "in-3",
-      "listen": "127.0.0.1",
-      "port": 10803,
-      "protocol": "socks",
-      "settings": {
-        "auth": "noauth",
-        "udp": false
-      }
     }
   ],
   "outbounds": [
@@ -55,7 +45,7 @@
       "settings": {
         "servers": [
           {
-            "address": "8.209.255.13",
+            "address": "8.213.151.128",
             "port": 3128
           }
         ]
@@ -79,20 +69,8 @@
       "settings": {
         "servers": [
           {
-            "address": "158.101.152.7",
-            "port": 7890
-          }
-        ]
-      }
-    },
-    {
-      "tag": "p3",
-      "protocol": "http",
-      "settings": {
-        "servers": [
-          {
-            "address": "43.128.144.133",
-            "port": 18080
+            "address": "8.209.255.13",
+            "port": 3128
           }
         ]
       }
@@ -121,13 +99,6 @@
           "in-2"
         ],
         "outboundTag": "p2"
-      },
-      {
-        "type": "field",
-        "inboundTag": [
-          "in-3"
-        ],
-        "outboundTag": "p3"
       }
     ]
   }

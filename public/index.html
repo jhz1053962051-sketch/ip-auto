@@ -89,31 +89,31 @@
 <div class="wrap">
   <h1>住宅 IP 节点订阅</h1>
   <div class="sub">
-    生成时间 <span class="k">2026-12-05T04:38:33.990Z</span> ·
+    生成时间 <span class="k">2026-12-05T11:58:51.218Z</span> ·
     数据源 <span class="k">vpngate-https</span> ·
-    探测耗时 <span class="k">53s</span>
+    探测耗时 <span class="k">50s</span>
   </div>
 
   <div class="stats">
-    <div class="stat ok"><b>39</b><span>可用节点</span></div>
-    <div class="stat r"><b>33</b><span>住宅出口</span></div>
-    <div class="stat d"><b>6</b><span>机房出口</span></div>
+    <div class="stat ok"><b>44</b><span>可用节点</span></div>
+    <div class="stat r"><b>40</b><span>住宅出口</span></div>
+    <div class="stat d"><b>4</b><span>机房出口</span></div>
     <div class="stat"><b>3</b><span>国家/地区</span></div>
-    <div class="stat ok"><b>2638<small style="font-size:13px;color:var(--dim)">ms</small></b><span>实测延迟中位数（最快 1128ms）</span></div>
-    <div class="stat ok"><b>39<small style="font-size:13px;color:var(--dim)">/39</small></b><span>可连 Gemini（被封 0 / 不通 0）</span></div>
-    <div class="stat ok"><b>4</b><span>欺诈分中位数（干净 35 / 脏 0）</span></div>
-    <div class="stat"><b>1127</b><span>探测失败</span></div>
+    <div class="stat"><b>2830<small style="font-size:13px;color:var(--dim)">ms</small></b><span>Worker 侧延迟中位数（最快 721ms）</span></div>
+    <div class="stat d"><b>0<small style="font-size:13px;color:var(--dim)">/0</small></b><span>可连 Gemini（被封 0 / 不通 0）</span></div>
+    <div class="stat ok"><b>4</b><span>欺诈分中位数（干净 42 / 脏 0）</span></div>
+    <div class="stat"><b>1069</b><span>探测失败</span></div>
   </div>
 
   <div class="note">
     <b>Gemini 可用性是单独测的，和延迟是两件事。</b>
     这一版起每个节点都探一次 <code>generativelanguage.googleapis.com</code>（只读 400 / 403，约 245 字节）。
-    本轮一共测了 64 个：<b style="color:var(--acc)">56 个可用</b>，
+    本轮一共测了 0 个：<b style="color:var(--acc)">0 个可用</b>，
     <b style="color:var(--err)">0 个地区封禁</b>，
-    <b style="color:var(--warn)">8 个隧道不通</b>。
-    其中没能过纯净度门槛（欺诈分 &gt; 49）的另有 17 个，也摘掉了。
-    现在表里留下的 39 个全部可连 Gemini。
-    <br><b>而且还逐个用真实客户端验过</b>：起一个 Xray 进程读订阅里那条 vless 链接，真的去连一次 Google。40 个里 39 个通、1 个摘掉（探针说能用而客户端真的连不上，通常是入口落在坏 colo 或 ws 载荷不对 —— 这时只信客户端）。
+    <b style="color:var(--warn)">0 个隧道不通</b>。
+    其中没能过纯净度门槛（欺诈分 &gt; 49）的另有 0 个，也摘掉了。
+    现在表里留下的 0 个全部可连 Gemini。
+    
     <br>实测下来失败<b>几乎都不是「Google 封了日本/韩国」</b>，而是隧道本身握手失败 ——
     换一个国家并不会变好，换一条稳定的隧道才会。
     <br>表格默认已按「能连 Gemini → 延迟从低到高 → 欺诈分从低到高」排序，
@@ -122,9 +122,9 @@
 
   <div class="note">
     <b>「住宅」不等于「干净」。</b>
-    这一版起每个出口 IP 都算了 Scamalytics 欺诈分（0 最干净）。实测 39 个出口里，
+    这一版起每个出口 IP 都算了 Scamalytics 欺诈分（0 最干净）。实测 44 个出口里，
     <b style="color:var(--acc)">表里已经没有 ≥50 分的出口</b>，全都是能用广告拦截器之外的手段正常访问的干净 IP。
-    <br>已经做了硬门槛：欺诈分 &gt; 49 的节点压根不进订阅（这也是为什么表里只剩 39 个）—— 一个满分的脏出口打开 Gemini 十有八九先给你验证码墙，延迟再低也是白等。
+    <br>已经做了硬门槛：欺诈分 &gt; 49 的节点压根不进订阅（这也是为什么表里只剩 0 个）—— 一个满分的脏出口打开 Gemini 十有八九先给你验证码墙，延迟再低也是白等。
     <br>历史上看，脏分集中在<b>住宅</b>出口：SoftEther / 公共 VPN 的共享家宽被上万人用过，风控早盯上了；
     反而阿里云、微软这类机房节点常常是 0 分。所以「住宅」只说明归属，不保证好用。
     <br>挑节点的顺序：<b style="color:var(--acc)">欺诈分（≤24 最稳）→ 实测延迟</b>。
@@ -145,46 +145,51 @@
         <div class="subrow">
           <span class="lab">导入说明</span>
           <span class="hint">v2rayN：订阅分组 → 添加 → 粘贴上面的「订阅地址」。Clash Meta / Clash Verge：用「Clash 版」。
-            <b>39</b> 条节点一次导入，每天自动换一批。</span>
-          <span class="copy btn" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbVRpQUABNUFEBHAsBEk9ERg5fFhUKAB1J&amp;encryption=none&amp;alpn=#%E6%96%B0%E5%8A%A0%E5%9D%A1-%E6%9C%BA%E6%88%BF-01
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbWRpTVQdNUFAGHAgCCEFKFBFCEEMSAh4FAQ1F&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E6%9C%BA%E6%88%BF-01
+            <b>44</b> 条节点一次导入，每天自动换一批。</span>
+          <span class="copy btn" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbWRpTVQdNUFAGHAgCCEFKFBFCEEMSAh4FAQ1F&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E6%9C%BA%E6%88%BF-01
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbVRpQUABNUFEBHAsBEk9ERg5fFhUKAB1J&amp;encryption=none&amp;alpn=#%E6%96%B0%E5%8A%A0%E5%9D%A1-%E6%9C%BA%E6%88%BF-01
 vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbWRpTVA1NU1ACHAgDEk9ERg5fFhUKCxwGC0g%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E6%9C%BA%E6%88%BF-01
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbVQdPVQZbT1QDBhcBA1BEGkNdDUVEGhcFCwUAHUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E6%9C%BA%E6%88%BF-02
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdQXQRQV1APBhdfQAYIURYDDFJEGgEWQ1pKWRpeAg0YB0U%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-01
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJXXQRSUVQGCxdfQAYIURYDDFJEGgEWQ1pKWRpeAg4fCUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-01
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAwkCHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-02
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxXVgNWUVwACxdfQAYIURYDDFJEGgEWQ1pKWRpeAg0YAUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-03
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVTVQVWWVQACxdfQAYIURYDDFJEGgEWQ1pKWRpeAg8dAEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-04
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaBg8eXxMDWAZaTFlVTA8YEUVXX0xGCQwZAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-05
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaBwkeXxMDWAZaTFlVTA8YEUVXX0xGCQwZAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-06
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVQUQNSUFcEBRdfQAYIURYDDFJEGgEWQ1pKWRpeAg4YBkU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-02
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBUUARXV10AARdfQAYIURYDDFJEGgEWQ1pKWRpeAg0UBEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-03
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBUUwZWUlIGABdfQAYIURYDDFJEGgEWQ1pKWRpeAg0VCEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-04
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwNQVgNWVVUHBBdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-05
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaBAEeXxMDWAZaTFlVTA8YEUVXX0xGCQwZAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-07
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVWUgRRWVwCChdfQAYIURYDDFJEGgEWQ1pKWRpeAg8YB0U%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-08
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZXXQJQWVMFAxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-06
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJTXQFWVlYDBxdfQAYIURYDDFJEGgEWQ1pKWRpeAgwVB0U%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-09
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAwoEHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-10
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAwsJHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-11
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwNSUgFWVFwOABdfQAYIURYDDFJEGgEWQ1pKWRpeAgEdBEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-07
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZZVwVVV1wHBRdfQAYIURYDDFJEGgEWQ1pKWRpeAg8bB0U%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-08
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBXVANSU1UFBhdfQAYIURYDDFJEGgEWQ1pKWRpeAgEVBUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-12
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVYVwdXU1AACxdfQAYIURYDDFJEGgEWQ1pKWRpeAgAbAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-13
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBXVgZUWVIDABdfQAYIURYDDFJEGgEWQ1pKWRpeAgwbBEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-14
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJZVg1XU1UCBxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-09
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZUUgNQV1IABhdfQAYIURYDDFJEGgEWQ1pKWRpeAgwZCEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-10
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZUVw1UUlAFBBdfQAYIURYDDFJEGgEWQ1pKWRpeAgEZBkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-15
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVRXARQUVwFCxdfQAYIURYDDFJEGgEWQ1pKWRpeAgEZAUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-16
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwFRUgdVV1UFBhdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-11
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1VVgNUU1AOCxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-12
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxQVQdQWVUEABdfQAYIURYDDFJEGgEWQ1pKWRpeAgAUAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-17
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1WVwdRVFEGBhdfQAYIURYDDFJEGgEWQ1pKWRpeAgEVBUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-13
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1XUAZXVlEABRdfQAYIURYDDFJEGgEWQ1pKWRpeAg0aAkU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-14
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwNSVgdXUFYEChdfQAYIURYDDFJEGgEWQ1pKWRpeAgAeAEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-15
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZYVAFRWFUEAxdfQAYIURYDDFJEGgEWQ1pKWRpeAgsfB0U%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-16
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbUAFZSgVTUEsGBwseB0FKFBFCEEMSAhoMCgVF&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E6%9C%BA%E6%88%BF-02
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbUABRSgZRVksBAxcCAFJEGkNdDUVEGhcHAgcAUA%3D%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E6%9C%BA%E6%88%BF-03">复制全部 vless</span>
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAw0HHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-01
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBZXAVSVFwOABdfQAYIURYDDFJEGgEWQ1pKWRpeAg8YBUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-01
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxVVgNaVl0BBRdfQAYIURYDDFJEGgEWQ1pKWRpeAg0cBkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-02
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1VUAZSWVMBCxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-02
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZSVAZXUlMABBdfQAYIURYDDFJEGgEWQ1pKWRpeAg8VBEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-03
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxTVgxVWFwOBBdfQAYIURYDDFJEGgEWQ1pKWRpeAg0YBUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-03
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdTXA1aVlEABhdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-04
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxUVQdVUF0EChdfQAYIURYDDFJEGgEWQ1pKWRpeAgEdCEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-04
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZRVgBWVVMEABdfQAYIURYDDFJEGgEWQ1pKWRpeAg0bAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-05
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBXUgZTUlMAAhdfQAYIURYDDFJEGgEWQ1pKWRpeAgoUA0U%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-06
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZUUAJRVFMGBhdfQAYIURYDDFJEGgEWQ1pKWRpeAg8fCUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-07
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdXVANSUl0EAhdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-05
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJQUQRXV1MEBRdfQAYIURYDDFJEGgEWQ1pKWRpeAgsZAEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-08
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJVXAZTUlQFBxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-06
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1UVwVXUVEOBxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-07
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwFRVwNTV1YEAxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-08
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZQUA1XV1EDBRdfQAYIURYDDFJEGgEWQ1pKWRpeAg8VB0U%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-09
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwNSVwVbV1UHAhdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-10
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAAkBHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-09
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBQUgVaUVQECxdfQAYIURYDDFJEGgEWQ1pKWRpeAg4aBEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-10
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdRXA1bUlMHBBdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-11
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZUVARTVVQACxdfQAYIURYDDFJEGgEWQ1pKWRpeAg0aCUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-12
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVQVgRbVFYHABdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-13
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwFQXANUU1UFBBdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-14
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxVVgFXVFMEBBdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-15
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxUXAJUVVIGBRdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-16
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdXXAZbUFMFChdfQAYIURYDDFJEGgEWQ1pKWRpeAgAYCUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-17
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaBw0eXxMDWAZaTFlVTA8YEUVXX0xGCQwZAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-11
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJQUwBaUFYFAxdfQAYIURYDDFJEGgEWQ1pKWRpeAgEeAEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-12
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJUVgxXV1EFBxdfQAYIURYDDFJEGgEWQ1pKWRpeAgoYAEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-18
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxTVA1XUF0ECxdfQAYIURYDDFJEGgEWQ1pKWRpeAgwUAEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-19
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1VVARSVlMPBRdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-20
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZRXQRaU1wFABdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-21
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBTUARTWFUABRdfQAYIURYDDFJEGgEWQ1pKWRpeAg0bCUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-13
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxXUwVQWFAFBRdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-22
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJVUwRUWFYBBxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-23
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdXUARXV10OBRdfQAYIURYDDFJEGgEWQ1pKWRpeAg0aAEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-24
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZZXQBRUl0HBRdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-25
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAAsFHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-14
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdWVw1XVlQGAhdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-26
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbVQdPVQZbT1QDBhcBA1BEGkNdDUVEGhcFCwUAHUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E6%9C%BA%E6%88%BF-02">复制全部 vless</span>
         </div>
         <div class="subrow">
           <span class="lab">入口 / UUID</span>
@@ -194,9 +199,9 @@ vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;ty
 
   <section class="card">
     <header>
-      <h2>⚡ 直连节点 <span class="code">4 个 · 不经 Cloudflare</span></h2>
+      <h2>⚡ 直连节点 <span class="code">3 个 · 不经 Cloudflare</span></h2>
       <div class="pills">
-        <span class="pill">🇯🇵 日本 2</span><span class="pill">🇸🇬 新加坡 1</span><span class="pill">🇰🇷 韩国 1</span>
+        <span class="pill">🇰🇷 韩国 1</span><span class="pill">🇸🇬 新加坡 1</span><span class="pill">🇯🇵 日本 1</span>
         <a class="open" href="https://jhz1053962051-sketch.github.io/ip-auto/direct/clash.yaml" target="_blank" rel="noreferrer">打开 clash.yaml</a>
         <span class="copy pill btn" data-copy="https://jhz1053962051-sketch.github.io/ip-auto/direct/clash.yaml">复制订阅</span>
       </div>
@@ -210,21 +215,21 @@ vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;ty
       <thead><tr><th>#</th><th>地区</th><th>类型</th><th>出口</th><th>地址</th><th>直连延迟</th><th>出口 IP</th><th>ASN / 组织</th><th></th></tr></thead>
       <tbody><tr>
       <td class="mono dim">01</td>
-      <td class="nm">🇯🇵 日本</td>
+      <td class="nm">🇰🇷 韩国</td>
       <td class="mono">HTTP</td>
       <td><span class="badge dc">机房</span></td>
-      <td class="mono">8.209.255.13:3128</td>
-      <td class="mono"><b style="color:var(--acc)">236 ms</b></td>
-      <td class="mono">8.209.255.13</td>
+      <td class="mono">8.213.151.128:3128</td>
+      <td class="mono"><b style="color:var(--acc)">538 ms</b></td>
+      <td class="mono">8.213.151.128</td>
       <td class="mono dim org">Alibaba.com Singapore E-Commerce Private Limited</td>
-      <td class="acts"><code class="copy" data-copy="8.209.255.13:3128">复制地址</code></td>
+      <td class="acts"><code class="copy" data-copy="8.213.151.128:3128">复制地址</code></td>
     </tr><tr>
       <td class="mono dim">02</td>
       <td class="nm">🇸🇬 新加坡</td>
       <td class="mono">HTTP</td>
       <td><span class="badge dc">机房</span></td>
       <td class="mono">4.144.146.21:80</td>
-      <td class="mono"><b style="color:var(--acc)">295 ms</b></td>
+      <td class="mono"><b style="color:var(--acc)">742 ms</b></td>
       <td class="mono">23.98.123.27</td>
       <td class="mono dim org">Microsoft Azure Cloud (southeastasia)</td>
       <td class="acts"><code class="copy" data-copy="4.144.146.21:80">复制地址</code></td>
@@ -233,52 +238,498 @@ vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;ty
       <td class="nm">🇯🇵 日本</td>
       <td class="mono">HTTP</td>
       <td><span class="badge dc">机房</span></td>
-      <td class="mono">158.101.152.7:7890</td>
-      <td class="mono"><b style="color:var(--acc)">2078 ms</b></td>
-      <td class="mono">158.101.152.7</td>
-      <td class="mono dim org">Oracle Cloud Infrastructure (ap-tokyo-1)</td>
-      <td class="acts"><code class="copy" data-copy="158.101.152.7:7890">复制地址</code></td>
-    </tr><tr>
-      <td class="mono dim">04</td>
-      <td class="nm">🇰🇷 韩国</td>
-      <td class="mono">HTTP</td>
-      <td><span class="badge dc">机房</span></td>
-      <td class="mono">43.128.144.133:18080</td>
-      <td class="mono"><b style="color:var(--acc)">2209 ms</b></td>
-      <td class="mono">43.128.144.133</td>
-      <td class="mono dim org">Tencent Cloud Computing</td>
-      <td class="acts"><code class="copy" data-copy="43.128.144.133:18080">复制地址</code></td>
+      <td class="mono">8.209.255.13:3128</td>
+      <td class="mono"><b style="color:var(--acc)">806 ms</b></td>
+      <td class="mono">8.209.255.13</td>
+      <td class="mono dim org">Alibaba.com Singapore E-Commerce Private Limited</td>
+      <td class="acts"><code class="copy" data-copy="8.209.255.13:3128">复制地址</code></td>
     </tr></tbody>
     </table>
   </section>
 
   <section class="card">
         <header>
+          <h2>🇰🇷 韩国 <span class="code">KR</span></h2>
+          <div class="pills">
+            <span class="pill">28 节点</span>
+            <span class="pill resi">住宅 26</span>
+            <span class="pill dc">机房 2</span>
+            <span class="copy pill btn" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbWRpTVQdNUFAGHAgCCEFKFBFCEEMSAh4FAQ1F&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E6%9C%BA%E6%88%BF-01
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBZXAVSVFwOABdfQAYIURYDDFJEGgEWQ1pKWRpeAg8YBUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-01
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1VUAZSWVMBCxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-02
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxTVgxVWFwOBBdfQAYIURYDDFJEGgEWQ1pKWRpeAg0YBUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-03
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdTXA1aVlEABhdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-04
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdXVANSUl0EAhdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-05
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJVXAZTUlQFBxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-06
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1UVwVXUVEOBxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-07
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwFRVwNTV1YEAxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-08
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZQUA1XV1EDBRdfQAYIURYDDFJEGgEWQ1pKWRpeAg8VB0U%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-09
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwNSVwVbV1UHAhdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-10
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdRXA1bUlMHBBdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-11
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZUVARTVVQACxdfQAYIURYDDFJEGgEWQ1pKWRpeAg0aCUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-12
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVQVgRbVFYHABdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-13
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwFQXANUU1UFBBdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-14
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxVVgFXVFMEBBdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-15
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxUXAJUVVIGBRdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-16
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdXXAZbUFMFChdfQAYIURYDDFJEGgEWQ1pKWRpeAgAYCUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-17
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJUVgxXV1EFBxdfQAYIURYDDFJEGgEWQ1pKWRpeAgoYAEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-18
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxTVA1XUF0ECxdfQAYIURYDDFJEGgEWQ1pKWRpeAgwUAEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-19
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1VVARSVlMPBRdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-20
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZRXQRaU1wFABdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-21
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxXUwVQWFAFBRdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-22
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJVUwRUWFYBBxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-23
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdXUARXV10OBRdfQAYIURYDDFJEGgEWQ1pKWRpeAg0aAEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-24
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZZXQBRUl0HBRdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-25
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdWVw1XVlQGAhdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-26
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbVQdPVQZbT1QDBhcBA1BEGkNdDUVEGhcFCwUAHUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E6%9C%BA%E6%88%BF-02">复制本组</span>
+          </div>
+        </header>
+        <table>
+      <thead><tr><th>#</th><th>名称</th><th>入口（Cloudflare）</th><th>真实出口</th><th>出口 IP</th><th>ASN / 组织</th><th>实测延迟</th><th>Worker 侧</th><th title="探测 generativelanguage.googleapis.com 的结果：可用=地区放行，被封=403，不通=隧道断">Gemini</th><th title="Scamalytics 欺诈分：越低越干净，≥50 基本一用就弹验证码">欺诈分</th><th></th></tr></thead>
+      <tbody><tr>
+      <td class="mono dim">01</td>
+      <td class="nm">韩国-机房-01 <span class="badge dc">机房</span></td>
+      <td class="mono">104.26.1.10:443</td>
+      <td class="mono dim">8.213.151.128:3128</td>
+      <td class="mono">8.213.151.128</td>
+      <td class="mono dim org">Alibaba.com Singapore E-Commerce Private Limited</td>
+      <td class="mono">721 ms</td>
+      <td class="mono dim">721 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">0</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbWRpTVQdNUFAGHAgCCEFKFBFCEEMSAh4FAQ1F&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E6%9C%BA%E6%88%BF-01">复制 vless</code>
+        <code class="copy" data-copy="http://8.213.151.128:3128">复制 HTTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">02</td>
+      <td class="nm">韩国-住宅-01 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.1.1:443</td>
+      <td class="mono dim">vpn488115992.opengw.net:1754</td>
+      <td class="mono">222.117.234.75</td>
+      <td class="mono dim org">Kornet</td>
+      <td class="mono">2447 ms</td>
+      <td class="mono dim">2447 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBZXAVSVFwOABdfQAYIURYDDFJEGgEWQ1pKWRpeAg8YBUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-01">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn488115992.opengw.net:1754">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">03</td>
+      <td class="nm">韩国-住宅-02 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.0.20:443</td>
+      <td class="mono dim">vpn944218669.opengw.net:995</td>
+      <td class="mono">119.200.82.103</td>
+      <td class="mono dim org">Jeonnambonbujang</td>
+      <td class="mono">2562 ms</td>
+      <td class="mono dim">2562 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">7</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1VUAZSWVMBCxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-02">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn944218669.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">04</td>
+      <td class="nm">韩国-住宅-03 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.10.1:443</td>
+      <td class="mono dim">vpn822869996.opengw.net:1554</td>
+      <td class="mono">220.93.100.155</td>
+      <td class="mono dim org">Korea Telecom</td>
+      <td class="mono">2574 ms</td>
+      <td class="mono dim">2574 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">6</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxTVgxVWFwOBBdfQAYIURYDDFJEGgEWQ1pKWRpeAg0YBUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-03">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn822869996.opengw.net:1554">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">05</td>
+      <td class="nm">韩国-住宅-04 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.10.10:443</td>
+      <td class="mono dim">vpn328997474.opengw.net:995</td>
+      <td class="mono">39.126.153.94</td>
+      <td class="mono dim org">SK Broadband Co Ltd</td>
+      <td class="mono">2583 ms</td>
+      <td class="mono dim">2583 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">0</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdTXA1aVlEABhdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-04">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn328997474.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">06</td>
+      <td class="nm">韩国-住宅-05 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.1.1:443</td>
+      <td class="mono dim">vpn360713830.opengw.net:995</td>
+      <td class="mono">121.188.108.7</td>
+      <td class="mono dim org">Korea Telecom</td>
+      <td class="mono">2687 ms</td>
+      <td class="mono dim">2687 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">5</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdXVANSUl0EAhdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-05">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn360713830.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">07</td>
+      <td class="nm">韩国-住宅-06 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.0.20:443</td>
+      <td class="mono dim">vpn648203125.opengw.net:995</td>
+      <td class="mono">221.153.69.209</td>
+      <td class="mono dim org">Korea Telecom</td>
+      <td class="mono">2772 ms</td>
+      <td class="mono dim">2772 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">6</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJVXAZTUlQFBxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-06">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn648203125.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">08</td>
+      <td class="nm">韩国-住宅-07 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.10.20:443</td>
+      <td class="mono dim">vpn953140495.opengw.net:995</td>
+      <td class="mono">175.195.189.138</td>
+      <td class="mono dim org">Korea Telecom</td>
+      <td class="mono">2774 ms</td>
+      <td class="mono dim">2774 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">5</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1UVwVXUVEOBxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-07">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn953140495.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">09</td>
+      <td class="nm">韩国-住宅-08 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.10.1:443</td>
+      <td class="mono dim">vpn503706331.opengw.net:995</td>
+      <td class="mono">59.11.135.136</td>
+      <td class="mono dim org">Korea Telecom</td>
+      <td class="mono">2776 ms</td>
+      <td class="mono dim">2776 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">6</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwFRVwNTV1YEAxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-08">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn503706331.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">10</td>
+      <td class="nm">韩国-住宅-09 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.10.10:443</td>
+      <td class="mono dim">vpn214946447.opengw.net:1786</td>
+      <td class="mono">211.49.151.5</td>
+      <td class="mono dim org">broadNnet</td>
+      <td class="mono">2795 ms</td>
+      <td class="mono dim">2795 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">3</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZQUA1XV1EDBRdfQAYIURYDDFJEGgEWQ1pKWRpeAg8VB0U%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-09">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn214946447.opengw.net:1786">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">11</td>
+      <td class="nm">韩国-住宅-10 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.1.10:443</td>
+      <td class="mono dim">vpn733186000.opengw.net:995</td>
+      <td class="mono">221.165.202.106</td>
+      <td class="mono dim org">Kornet</td>
+      <td class="mono">2812 ms</td>
+      <td class="mono dim">2812 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwNSVwVbV1UHAhdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-10">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn733186000.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">12</td>
+      <td class="nm">韩国-住宅-11 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.10.209:443</td>
+      <td class="mono dim">vpn308983606.opengw.net:995</td>
+      <td class="mono">115.137.165.236</td>
+      <td class="mono dim org">Xpeed</td>
+      <td class="mono">2830 ms</td>
+      <td class="mono dim">2830 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">1</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdRXA1bUlMHBBdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-11">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn308983606.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">13</td>
+      <td class="nm">韩国-住宅-12 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.1.1:443</td>
+      <td class="mono dim">vpn250004179.opengw.net:1578</td>
+      <td class="mono">183.104.129.126</td>
+      <td class="mono dim org">Kornet</td>
+      <td class="mono">2859 ms</td>
+      <td class="mono dim">2859 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZUVARTVVQACxdfQAYIURYDDFJEGgEWQ1pKWRpeAg0aCUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-12">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn250004179.opengw.net:1578">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">14</td>
+      <td class="nm">韩国-住宅-13 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.1.20:443</td>
+      <td class="mono dim">vpn112085302.opengw.net:995</td>
+      <td class="mono">58.120.95.244</td>
+      <td class="mono dim org">broadNnet</td>
+      <td class="mono">2866 ms</td>
+      <td class="mono dim">2866 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">3</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVQVgRbVFYHABdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-13">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn112085302.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">15</td>
+      <td class="nm">韩国-住宅-14 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.0.20:443</td>
+      <td class="mono dim">vpn518772026.opengw.net:995</td>
+      <td class="mono">61.72.77.56</td>
+      <td class="mono dim org">Kornet</td>
+      <td class="mono">2893 ms</td>
+      <td class="mono dim">2893 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwFQXANUU1UFBBdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-14">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn518772026.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">16</td>
+      <td class="nm">韩国-住宅-15 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.10.20:443</td>
+      <td class="mono dim">vpn842545636.opengw.net:995</td>
+      <td class="mono">210.178.228.238</td>
+      <td class="mono dim org">Kornet</td>
+      <td class="mono">2933 ms</td>
+      <td class="mono dim">2933 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxVVgFXVFMEBBdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-15">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn842545636.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">17</td>
+      <td class="nm">韩国-住宅-16 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.10.1:443</td>
+      <td class="mono dim">vpn858674717.opengw.net:995</td>
+      <td class="mono">175.210.131.226</td>
+      <td class="mono dim org">Kornet</td>
+      <td class="mono">2958 ms</td>
+      <td class="mono dim">2958 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxUXAJUVVIGBRdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-16">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn858674717.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">18</td>
+      <td class="nm">韩国-住宅-17 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.10.10:443</td>
+      <td class="mono dim">vpn368281628.opengw.net:1858</td>
+      <td class="mono">14.55.79.226</td>
+      <td class="mono dim org">Kornet</td>
+      <td class="mono">2963 ms</td>
+      <td class="mono dim">2963 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdXXAZbUFMFChdfQAYIURYDDFJEGgEWQ1pKWRpeAgAYCUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-17">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn368281628.opengw.net:1858">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">19</td>
+      <td class="nm">韩国-住宅-18 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.0.1:443</td>
+      <td class="mono dim">vpn652846425.opengw.net:1251</td>
+      <td class="mono">121.128.143.221</td>
+      <td class="mono dim org">Korea Telecom</td>
+      <td class="mono">2998 ms</td>
+      <td class="mono dim">2998 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">6</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJUVgxXV1EFBxdfQAYIURYDDFJEGgEWQ1pKWRpeAgoYAEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-18">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn652846425.opengw.net:1251">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">20</td>
+      <td class="nm">韩国-住宅-19 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.10.209:443</td>
+      <td class="mono dim">vpn820941839.opengw.net:1491</td>
+      <td class="mono">121.172.145.70</td>
+      <td class="mono dim org">KT Corporation</td>
+      <td class="mono">3008 ms</td>
+      <td class="mono dim">3008 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">5</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxTVA1XUF0ECxdfQAYIURYDDFJEGgEWQ1pKWRpeAgwUAEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-19">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn820941839.opengw.net:1491">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">21</td>
+      <td class="nm">韩国-住宅-20 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.1.1:443</td>
+      <td class="mono dim">vpn940017687.opengw.net:995</td>
+      <td class="mono">220.88.141.36</td>
+      <td class="mono dim org">Korea Telecom</td>
+      <td class="mono">3009 ms</td>
+      <td class="mono dim">3009 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">6</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1VVARSVlMPBRdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-20">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn940017687.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">22</td>
+      <td class="nm">韩国-住宅-21 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.1.20:443</td>
+      <td class="mono dim">vpn209092922.opengw.net:995</td>
+      <td class="mono">121.167.57.198</td>
+      <td class="mono dim org">Sudogwongangnambonbujang</td>
+      <td class="mono">3025 ms</td>
+      <td class="mono dim">3025 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">8</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZRXQRaU1wFABdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-21">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn209092922.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">23</td>
+      <td class="nm">韩国-住宅-22 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.10.20:443</td>
+      <td class="mono dim">vpn867139527.opengw.net:995</td>
+      <td class="mono">39.116.131.160</td>
+      <td class="mono dim org">broadNnet</td>
+      <td class="mono">3052 ms</td>
+      <td class="mono dim">3052 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">3</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxXUwVQWFAFBRdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-22">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn867139527.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">24</td>
+      <td class="nm">韩国-住宅-23 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.10.1:443</td>
+      <td class="mono dim">vpn647079365.opengw.net:995</td>
+      <td class="mono">121.174.71.19</td>
+      <td class="mono dim org">Kornet</td>
+      <td class="mono">3058 ms</td>
+      <td class="mono dim">3058 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJVUwRUWFYBBxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-23">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn647079365.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">25</td>
+      <td class="nm">韩国-住宅-24 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.10.10:443</td>
+      <td class="mono dim">vpn364046897.opengw.net:1571</td>
+      <td class="mono">58.122.131.61</td>
+      <td class="mono dim org">SK Broadband Co Ltd</td>
+      <td class="mono">3071 ms</td>
+      <td class="mono dim">3071 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">2</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdXUARXV10OBRdfQAYIURYDDFJEGgEWQ1pKWRpeAg0aAEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-24">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn364046897.opengw.net:1571">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">26</td>
+      <td class="nm">韩国-住宅-25 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.1.10:443</td>
+      <td class="mono dim">vpn289423807.opengw.net:995</td>
+      <td class="mono">183.97.243.32</td>
+      <td class="mono dim org">Korea Telecom</td>
+      <td class="mono">3081 ms</td>
+      <td class="mono dim">3081 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">6</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZZXQBRUl0HBRdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-25">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn289423807.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">27</td>
+      <td class="nm">韩国-住宅-26 <span class="badge resi">住宅</span></td>
+      <td class="mono">104.26.0.1:443</td>
+      <td class="mono dim">vpn373947110.opengw.net:995</td>
+      <td class="mono">123.99.69.71</td>
+      <td class="mono dim org">TBROAD NakdongDongnamSeobusan</td>
+      <td class="mono">3158 ms</td>
+      <td class="mono dim">3158 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">0</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdWVw1XVlQGAhdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-26">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn373947110.opengw.net:995">复制 SSTP</code>
+      </td>
+    </tr><tr>
+      <td class="mono dim">28</td>
+      <td class="nm">韩国-机房-02 <span class="badge dc">机房</span></td>
+      <td class="mono">104.26.10.209:443</td>
+      <td class="mono dim">43.128.144.133:18080</td>
+      <td class="mono">43.128.144.133</td>
+      <td class="mono dim org">Tencent Cloud Computing</td>
+      <td class="mono">3537 ms</td>
+      <td class="mono dim">3537 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">1</span></td>
+      <td class="acts">
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbVQdPVQZbT1QDBhcBA1BEGkNdDUVEGhcFCwUAHUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E6%9C%BA%E6%88%BF-02">复制 vless</code>
+        <code class="copy" data-copy="http://43.128.144.133:18080">复制 HTTP</code>
+      </td>
+    </tr></tbody>
+    </table>
+      </section><section class="card">
+        <header>
           <h2>🇯🇵 日本 <span class="code">JP</span></h2>
           <div class="pills">
-            <span class="pill">20 节点</span>
-            <span class="pill resi">住宅 17</span>
-            <span class="pill dc">机房 3</span>
+            <span class="pill">15 节点</span>
+            <span class="pill resi">住宅 14</span>
+            <span class="pill dc">机房 1</span>
             <span class="copy pill btn" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbWRpTVA1NU1ACHAgDEk9ERg5fFhUKCxwGC0g%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E6%9C%BA%E6%88%BF-01
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJXXQRSUVQGCxdfQAYIURYDDFJEGgEWQ1pKWRpeAg4fCUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-01
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAwkCHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-02
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxXVgNWUVwACxdfQAYIURYDDFJEGgEWQ1pKWRpeAg0YAUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-03
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVTVQVWWVQACxdfQAYIURYDDFJEGgEWQ1pKWRpeAg8dAEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-04
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaBg8eXxMDWAZaTFlVTA8YEUVXX0xGCQwZAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-05
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaBwkeXxMDWAZaTFlVTA8YEUVXX0xGCQwZAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-06
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaBAEeXxMDWAZaTFlVTA8YEUVXX0xGCQwZAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-07
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVWUgRRWVwCChdfQAYIURYDDFJEGgEWQ1pKWRpeAg8YB0U%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-08
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJTXQFWVlYDBxdfQAYIURYDDFJEGgEWQ1pKWRpeAgwVB0U%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-09
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAwoEHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-10
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAwsJHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-11
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBXVANSU1UFBhdfQAYIURYDDFJEGgEWQ1pKWRpeAgEVBUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-12
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVYVwdXU1AACxdfQAYIURYDDFJEGgEWQ1pKWRpeAgAbAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-13
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBXVgZUWVIDABdfQAYIURYDDFJEGgEWQ1pKWRpeAgwbBEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-14
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZUVw1UUlAFBBdfQAYIURYDDFJEGgEWQ1pKWRpeAgEZBkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-15
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVRXARQUVwFCxdfQAYIURYDDFJEGgEWQ1pKWRpeAgEZAUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-16
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxQVQdQWVUEABdfQAYIURYDDFJEGgEWQ1pKWRpeAgAUAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-17
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbUAFZSgVTUEsGBwseB0FKFBFCEEMSAhoMCgVF&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E6%9C%BA%E6%88%BF-02
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbUABRSgZRVksBAxcCAFJEGkNdDUVEGhcHAgcAUA%3D%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E6%9C%BA%E6%88%BF-03">复制本组</span>
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAw0HHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-01
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxVVgNaVl0BBRdfQAYIURYDDFJEGgEWQ1pKWRpeAg0cBkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-02
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZSVAZXUlMABBdfQAYIURYDDFJEGgEWQ1pKWRpeAg8VBEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-03
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxUVQdVUF0EChdfQAYIURYDDFJEGgEWQ1pKWRpeAgEdCEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-04
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZRVgBWVVMEABdfQAYIURYDDFJEGgEWQ1pKWRpeAg0bAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-05
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBXUgZTUlMAAhdfQAYIURYDDFJEGgEWQ1pKWRpeAgoUA0U%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-06
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZUUAJRVFMGBhdfQAYIURYDDFJEGgEWQ1pKWRpeAg8fCUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-07
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJQUQRXV1MEBRdfQAYIURYDDFJEGgEWQ1pKWRpeAgsZAEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-08
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAAkBHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-09
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBQUgVaUVQECxdfQAYIURYDDFJEGgEWQ1pKWRpeAg4aBEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-10
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaBw0eXxMDWAZaTFlVTA8YEUVXX0xGCQwZAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-11
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJQUwBaUFYFAxdfQAYIURYDDFJEGgEWQ1pKWRpeAgEeAEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-12
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBTUARTWFUABRdfQAYIURYDDFJEGgEWQ1pKWRpeAg0bCUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-13
+vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAAsFHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-14">复制本组</span>
           </div>
         </header>
         <table>
@@ -290,9 +741,9 @@ vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;ty
       <td class="mono dim">8.209.255.13:3128</td>
       <td class="mono">8.209.255.13</td>
       <td class="mono dim org">Alibaba.com Singapore E-Commerce Private Limited</td>
-      <td class="mono"><b>1674 ms</b></td>
-      <td class="mono dim">882 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
+      <td class="mono">991 ms</td>
+      <td class="mono dim">991 ms</td>
+      <td class="mono dim">—</td>
       <td class="mono"><span class="fraud ok" title="risk=low · 干净">0</span></td>
       <td class="acts">
         <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbWRpTVA1NU1ACHAgDEk9ERg5fFhUKCxwGC0g%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E6%9C%BA%E6%88%BF-01">复制 vless</code>
@@ -301,588 +752,212 @@ vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;ty
     </tr><tr>
       <td class="mono dim">02</td>
       <td class="nm">日本-住宅-01 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.1.20:443</td>
-      <td class="mono dim">vpn669010119.opengw.net:1628</td>
-      <td class="mono">59.130.24.201</td>
-      <td class="mono dim org">DION (KDDI CORPORATION)</td>
-      <td class="mono"><b>2076 ms</b></td>
-      <td class="mono dim">1829 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">8</span></td>
+      <td class="mono">104.26.10.209:443</td>
+      <td class="mono dim">public-vpn-147.opengw.net:443</td>
+      <td class="mono">219.100.37.240</td>
+      <td class="mono dim org">SoftEther Corporation</td>
+      <td class="mono">2281 ms</td>
+      <td class="mono dim">2281 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">0</span></td>
       <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJXXQRSUVQGCxdfQAYIURYDDFJEGgEWQ1pKWRpeAg4fCUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-01">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn669010119.opengw.net:1628">复制 SSTP</code>
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAw0HHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-01">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@public-vpn-147.opengw.net:443">复制 SSTP</code>
       </td>
     </tr><tr>
       <td class="mono dim">03</td>
       <td class="nm">日本-住宅-02 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.0.20:443</td>
-      <td class="mono dim">public-vpn-102.opengw.net:443</td>
-      <td class="mono">219.100.37.234</td>
-      <td class="mono dim org">SoftEther Corporation</td>
-      <td class="mono"><b>2122 ms</b></td>
-      <td class="mono dim">2254 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">18</span></td>
+      <td class="mono">104.26.1.20:443</td>
+      <td class="mono dim">vpn842797867.opengw.net:1517</td>
+      <td class="mono">39.110.15.218</td>
+      <td class="mono dim org">Sony Network Communications Inc.</td>
+      <td class="mono">2502 ms</td>
+      <td class="mono dim">2502 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">3</span></td>
       <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAwkCHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-02">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@public-vpn-102.opengw.net:443">复制 SSTP</code>
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxVVgNaVl0BBRdfQAYIURYDDFJEGgEWQ1pKWRpeAg0cBkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-02">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn842797867.opengw.net:1517">复制 SSTP</code>
       </td>
     </tr><tr>
       <td class="mono dim">04</td>
       <td class="nm">日本-住宅-03 <span class="badge resi">住宅</span></td>
       <td class="mono">104.26.10.20:443</td>
-      <td class="mono dim">vpn862750979.opengw.net:1550</td>
-      <td class="mono">14.133.124.219</td>
-      <td class="mono dim org">Chubu Telecommunications Co., Inc.</td>
-      <td class="mono"><b>2173 ms</b></td>
-      <td class="mono dim">1759 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">8</span></td>
+      <td class="mono dim">vpn230243676.opengw.net:1785</td>
+      <td class="mono">61.27.120.206</td>
+      <td class="mono dim org">JCOM Co., Ltd</td>
+      <td class="mono">2572 ms</td>
+      <td class="mono dim">2572 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">2</span></td>
       <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxXVgNWUVwACxdfQAYIURYDDFJEGgEWQ1pKWRpeAg0YAUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-03">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn862750979.opengw.net:1550">复制 SSTP</code>
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZSVAZXUlMABBdfQAYIURYDDFJEGgEWQ1pKWRpeAg8VBEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-03">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn230243676.opengw.net:1785">复制 SSTP</code>
       </td>
     </tr><tr>
       <td class="mono dim">05</td>
       <td class="nm">日本-住宅-04 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.10.1:443</td>
-      <td class="mono dim">vpn121158179.opengw.net:1701</td>
-      <td class="mono">126.80.154.139</td>
+      <td class="mono">104.26.1.10:443</td>
+      <td class="mono dim">vpn851361838.opengw.net:1909</td>
+      <td class="mono">126.89.231.247</td>
       <td class="mono dim org">SOFTBANK Corp</td>
-      <td class="mono"><b>2199 ms</b></td>
-      <td class="mono dim">1481 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
+      <td class="mono">2610 ms</td>
+      <td class="mono dim">2610 ms</td>
+      <td class="mono dim">—</td>
       <td class="mono"><span class="fraud ok" title="risk=low · 干净">2</span></td>
       <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVTVQVWWVQACxdfQAYIURYDDFJEGgEWQ1pKWRpeAg8dAEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-04">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn121158179.opengw.net:1701">复制 SSTP</code>
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxUVQdVUF0EChdfQAYIURYDDFJEGgEWQ1pKWRpeAgEdCEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-04">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn851361838.opengw.net:1909">复制 SSTP</code>
       </td>
     </tr><tr>
       <td class="mono dim">06</td>
       <td class="nm">日本-住宅-05 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.10.10:443</td>
-      <td class="mono dim">public-vpn-46.opengw.net:443</td>
-      <td class="mono">219.100.37.233</td>
-      <td class="mono dim org">SoftEther Corporation</td>
-      <td class="mono"><b>2252 ms</b></td>
-      <td class="mono dim">1570 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud dim" title="risk=medium · 一般">33</span><span class="dim" style="font-size:11px;margin-left:5px">一般</span></td>
+      <td class="mono">104.26.0.10:443</td>
+      <td class="mono dim">vpn202454632.opengw.net:1563</td>
+      <td class="mono">114.16.232.218</td>
+      <td class="mono dim org">KDDI</td>
+      <td class="mono">2618 ms</td>
+      <td class="mono dim">2618 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">3</span></td>
       <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaBg8eXxMDWAZaTFlVTA8YEUVXX0xGCQwZAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-05">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@public-vpn-46.opengw.net:443">复制 SSTP</code>
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZRVgBWVVMEABdfQAYIURYDDFJEGgEWQ1pKWRpeAg0bAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-05">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn202454632.opengw.net:1563">复制 SSTP</code>
       </td>
     </tr><tr>
       <td class="mono dim">07</td>
       <td class="nm">日本-住宅-06 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.1.10:443</td>
-      <td class="mono dim">public-vpn-50.opengw.net:443</td>
-      <td class="mono">219.100.37.233</td>
-      <td class="mono dim org">SoftEther Corporation</td>
-      <td class="mono"><b>2340 ms</b></td>
-      <td class="mono dim">1197 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud dim" title="risk=medium · 一般">33</span><span class="dim" style="font-size:11px;margin-left:5px">一般</span></td>
+      <td class="mono">104.26.0.1:443</td>
+      <td class="mono dim">vpn466203670.opengw.net:1292</td>
+      <td class="mono">126.90.20.136</td>
+      <td class="mono dim org">SOFTBANK Corp</td>
+      <td class="mono">2648 ms</td>
+      <td class="mono dim">2648 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">2</span></td>
       <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaBwkeXxMDWAZaTFlVTA8YEUVXX0xGCQwZAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-06">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@public-vpn-50.opengw.net:443">复制 SSTP</code>
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBXUgZTUlMAAhdfQAYIURYDDFJEGgEWQ1pKWRpeAgoUA0U%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-06">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn466203670.opengw.net:1292">复制 SSTP</code>
       </td>
     </tr><tr>
       <td class="mono dim">08</td>
       <td class="nm">日本-住宅-07 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.1.20:443</td>
-      <td class="mono dim">public-vpn-68.opengw.net:443</td>
-      <td class="mono">219.100.37.234</td>
-      <td class="mono dim org">SoftEther Corporation</td>
-      <td class="mono"><b>2497 ms</b></td>
-      <td class="mono dim">1851 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">18</span></td>
+      <td class="mono">104.26.10.209:443</td>
+      <td class="mono dim">vpn254625614.opengw.net:1728</td>
+      <td class="mono">118.104.133.238</td>
+      <td class="mono dim org">Chubu Telecommunications Co., Inc.</td>
+      <td class="mono">2664 ms</td>
+      <td class="mono dim">2664 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">8</span></td>
       <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaBAEeXxMDWAZaTFlVTA8YEUVXX0xGCQwZAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-07">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@public-vpn-68.opengw.net:443">复制 SSTP</code>
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZUUAJRVFMGBhdfQAYIURYDDFJEGgEWQ1pKWRpeAg8fCUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-07">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn254625614.opengw.net:1728">复制 SSTP</code>
       </td>
     </tr><tr>
       <td class="mono dim">09</td>
       <td class="nm">日本-住宅-08 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.0.20:443</td>
-      <td class="mono dim">vpn176028958.opengw.net:1756</td>
-      <td class="mono">119.171.255.242</td>
-      <td class="mono dim org">JCOM Co., Ltd</td>
-      <td class="mono"><b>2529 ms</b></td>
-      <td class="mono dim">2916 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">2</span></td>
+      <td class="mono">104.26.1.20:443</td>
+      <td class="mono dim">vpn615046637.opengw.net:1341</td>
+      <td class="mono">133.203.27.90</td>
+      <td class="mono dim org">NEC BIGLOBE Ltd.</td>
+      <td class="mono">2767 ms</td>
+      <td class="mono dim">2767 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">1</span></td>
       <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVWUgRRWVwCChdfQAYIURYDDFJEGgEWQ1pKWRpeAg8YB0U%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-08">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn176028958.opengw.net:1756">复制 SSTP</code>
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJQUQRXV1MEBRdfQAYIURYDDFJEGgEWQ1pKWRpeAgsZAEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-08">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn615046637.opengw.net:1341">复制 SSTP</code>
       </td>
     </tr><tr>
       <td class="mono dim">10</td>
       <td class="nm">日本-住宅-09 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.10.1:443</td>
-      <td class="mono dim">vpn629557345.opengw.net:1486</td>
-      <td class="mono">58.95.141.223</td>
-      <td class="mono dim org">NTT Communications Corporation</td>
-      <td class="mono"><b>2618 ms</b></td>
-      <td class="mono dim">2858 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">3</span></td>
+      <td class="mono">104.26.0.10:443</td>
+      <td class="mono dim">public-vpn-201.opengw.net:443</td>
+      <td class="mono">219.100.37.246</td>
+      <td class="mono dim org">SoftEther Corporation</td>
+      <td class="mono">2816 ms</td>
+      <td class="mono dim">2816 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud dim" title="risk=medium · 一般">33</span><span class="dim" style="font-size:11px;margin-left:5px">一般</span></td>
       <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJTXQFWVlYDBxdfQAYIURYDDFJEGgEWQ1pKWRpeAgwVB0U%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-09">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn629557345.opengw.net:1486">复制 SSTP</code>
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAAkBHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-09">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@public-vpn-201.opengw.net:443">复制 SSTP</code>
       </td>
     </tr><tr>
       <td class="mono dim">11</td>
       <td class="nm">日本-住宅-10 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.10.10:443</td>
-      <td class="mono dim">public-vpn-134.opengw.net:443</td>
-      <td class="mono">219.100.37.239</td>
-      <td class="mono dim org">SoftEther Corporation</td>
-      <td class="mono"><b>2662 ms</b></td>
-      <td class="mono dim">1556 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud dim" title="risk=medium · 一般">25</span><span class="dim" style="font-size:11px;margin-left:5px">一般</span></td>
+      <td class="mono">104.26.0.1:443</td>
+      <td class="mono dim">vpn416190139.opengw.net:1675</td>
+      <td class="mono">60.139.138.122</td>
+      <td class="mono dim org">Japan Nation-wide Network of Softbank Corp.</td>
+      <td class="mono">2821 ms</td>
+      <td class="mono dim">2821 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">3</span></td>
       <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAwoEHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-10">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@public-vpn-134.opengw.net:443">复制 SSTP</code>
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBQUgVaUVQECxdfQAYIURYDDFJEGgEWQ1pKWRpeAg4aBEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-10">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn416190139.opengw.net:1675">复制 SSTP</code>
       </td>
     </tr><tr>
       <td class="mono dim">12</td>
       <td class="nm">日本-住宅-11 <span class="badge resi">住宅</span></td>
       <td class="mono">104.26.1.10:443</td>
-      <td class="mono dim">public-vpn-129.opengw.net:443</td>
-      <td class="mono">219.100.37.239</td>
+      <td class="mono dim">public-vpn-54.opengw.net:443</td>
+      <td class="mono">219.100.37.234</td>
       <td class="mono dim org">SoftEther Corporation</td>
-      <td class="mono"><b>2673 ms</b></td>
-      <td class="mono dim">4781 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud dim" title="risk=medium · 一般">25</span><span class="dim" style="font-size:11px;margin-left:5px">一般</span></td>
+      <td class="mono">2966 ms</td>
+      <td class="mono dim">2966 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">18</span></td>
       <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAwsJHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-11">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@public-vpn-129.opengw.net:443">复制 SSTP</code>
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaBw0eXxMDWAZaTFlVTA8YEUVXX0xGCQwZAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-11">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@public-vpn-54.opengw.net:443">复制 SSTP</code>
       </td>
     </tr><tr>
       <td class="mono dim">13</td>
       <td class="nm">日本-住宅-12 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.10.209:443</td>
-      <td class="mono dim">vpn460712024.opengw.net:1984</td>
-      <td class="mono">111.96.30.151</td>
-      <td class="mono dim org">KDDI</td>
-      <td class="mono"><b>2761 ms</b></td>
-      <td class="mono dim">2976 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
+      <td class="mono">104.26.0.10:443</td>
+      <td class="mono dim">vpn617491321.opengw.net:1931</td>
+      <td class="mono">58.89.76.181</td>
+      <td class="mono dim org">NTT Communications Corporation</td>
+      <td class="mono">2975 ms</td>
+      <td class="mono dim">2975 ms</td>
+      <td class="mono dim">—</td>
       <td class="mono"><span class="fraud ok" title="risk=low · 干净">3</span></td>
       <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBXVANSU1UFBhdfQAYIURYDDFJEGgEWQ1pKWRpeAgEVBUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-12">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn460712024.opengw.net:1984">复制 SSTP</code>
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJQUwBaUFYFAxdfQAYIURYDDFJEGgEWQ1pKWRpeAgEeAEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-12">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn617491321.opengw.net:1931">复制 SSTP</code>
       </td>
     </tr><tr>
       <td class="mono dim">14</td>
       <td class="nm">日本-住宅-13 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.1.1:443</td>
-      <td class="mono dim">vpn193342579.opengw.net:1863</td>
-      <td class="mono">111.96.174.175</td>
-      <td class="mono dim org">KDDI</td>
-      <td class="mono"><b>2779 ms</b></td>
-      <td class="mono dim">2584 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">3</span></td>
+      <td class="mono">104.26.0.20:443</td>
+      <td class="mono dim">vpn424009077.opengw.net:1568</td>
+      <td class="mono">131.213.225.241</td>
+      <td class="mono dim org">Sony Network Communications Inc.</td>
+      <td class="mono">3045 ms</td>
+      <td class="mono dim">3045 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
       <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVYVwdXU1AACxdfQAYIURYDDFJEGgEWQ1pKWRpeAgAbAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-13">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn193342579.opengw.net:1863">复制 SSTP</code>
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBTUARTWFUABRdfQAYIURYDDFJEGgEWQ1pKWRpeAg0bCUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-13">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@vpn424009077.opengw.net:1568">复制 SSTP</code>
       </td>
     </tr><tr>
       <td class="mono dim">15</td>
       <td class="nm">日本-住宅-14 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.1.20:443</td>
-      <td class="mono dim">vpn462278742.opengw.net:1465</td>
-      <td class="mono">115.37.56.228</td>
-      <td class="mono dim org">Chubu Telecommunications Co., Inc.</td>
-      <td class="mono"><b>2804 ms</b></td>
-      <td class="mono dim">2911 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">8</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBXVgZUWVIDABdfQAYIURYDDFJEGgEWQ1pKWRpeAgwbBEU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-14">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn462278742.opengw.net:1465">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">16</td>
-      <td class="nm">日本-住宅-15 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.10.1:443</td>
-      <td class="mono dim">vpn253973526.opengw.net:1947</td>
-      <td class="mono">153.189.199.176</td>
-      <td class="mono dim org">Open Computer Network</td>
-      <td class="mono"><b>3394 ms</b></td>
-      <td class="mono dim">1867 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">1</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZUVw1UUlAFBBdfQAYIURYDDFJEGgEWQ1pKWRpeAgEZBkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-15">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn253973526.opengw.net:1947">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">17</td>
-      <td class="nm">日本-住宅-16 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.10.10:443</td>
-      <td class="mono dim">vpn108030929.opengw.net:1940</td>
-      <td class="mono">118.156.222.242</td>
-      <td class="mono dim org">KDDI</td>
-      <td class="mono"><b>3551 ms</b></td>
-      <td class="mono dim">1673 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">3</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVRXARQUVwFCxdfQAYIURYDDFJEGgEWQ1pKWRpeAgEZAUU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-16">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn108030929.opengw.net:1940">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">18</td>
-      <td class="nm">日本-住宅-17 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.0.1:443</td>
-      <td class="mono dim">vpn811338032.opengw.net:1893</td>
-      <td class="mono">118.154.231.254</td>
-      <td class="mono dim org">KDDI</td>
-      <td class="mono"><b>3792 ms</b></td>
-      <td class="mono dim">2560 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">3</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwxQVQdQWVUEABdfQAYIURYDDFJEGgEWQ1pKWRpeAgAUAkU%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-17">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn811338032.opengw.net:1893">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">19</td>
-      <td class="nm">日本-机房-02 <span class="badge dc">机房</span></td>
-      <td class="mono">104.26.10.20:443</td>
-      <td class="mono dim">158.101.152.7:7890</td>
-      <td class="mono">158.101.152.7</td>
-      <td class="mono dim org">Oracle Cloud Infrastructure (ap-tokyo-1)</td>
-      <td class="mono"><b>4584 ms</b></td>
-      <td class="mono dim">3551 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">2</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbUAFZSgVTUEsGBwseB0FKFBFCEEMSAhoMCgVF&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E6%9C%BA%E6%88%BF-02">复制 vless</code>
-        <code class="copy" data-copy="http://158.101.152.7:7890">复制 HTTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">20</td>
-      <td class="nm">日本-机房-03 <span class="badge dc">机房</span></td>
-      <td class="mono">104.26.10.1:443</td>
-      <td class="mono dim">140.227.61.201:3128</td>
-      <td class="mono">140.227.61.201</td>
-      <td class="mono dim org">NTTPC Communications, Inc</td>
-      <td class="mono"><b>6374 ms</b></td>
-      <td class="mono dim">5739 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">0</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbUABRSgZRVksBAxcCAFJEGkNdDUVEGhcHAgcAUA%3D%3D&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E6%9C%BA%E6%88%BF-03">复制 vless</code>
-        <code class="copy" data-copy="http://140.227.61.201:3128">复制 HTTP</code>
-      </td>
-    </tr></tbody>
-    </table>
-      </section><section class="card">
-        <header>
-          <h2>🇰🇷 韩国 <span class="code">KR</span></h2>
-          <div class="pills">
-            <span class="pill">18 节点</span>
-            <span class="pill resi">住宅 16</span>
-            <span class="pill dc">机房 2</span>
-            <span class="copy pill btn" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbWRpTVQdNUFAGHAgCCEFKFBFCEEMSAh4FAQ1F&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E6%9C%BA%E6%88%BF-01
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbVQdPVQZbT1QDBhcBA1BEGkNdDUVEGhcFCwUAHUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E6%9C%BA%E6%88%BF-02
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdQXQRQV1APBhdfQAYIURYDDFJEGgEWQ1pKWRpeAg0YB0U%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-01
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVQUQNSUFcEBRdfQAYIURYDDFJEGgEWQ1pKWRpeAg4YBkU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-02
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBUUARXV10AARdfQAYIURYDDFJEGgEWQ1pKWRpeAg0UBEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-03
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBUUwZWUlIGABdfQAYIURYDDFJEGgEWQ1pKWRpeAg0VCEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-04
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwNQVgNWVVUHBBdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-05
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZXXQJQWVMFAxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-06
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwNSUgFWVFwOABdfQAYIURYDDFJEGgEWQ1pKWRpeAgEdBEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-07
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZZVwVVV1wHBRdfQAYIURYDDFJEGgEWQ1pKWRpeAg8bB0U%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-08
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJZVg1XU1UCBxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-09
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZUUgNQV1IABhdfQAYIURYDDFJEGgEWQ1pKWRpeAgwZCEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-10
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwFRUgdVV1UFBhdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-11
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1VVgNUU1AOCxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-12
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1WVwdRVFEGBhdfQAYIURYDDFJEGgEWQ1pKWRpeAgEVBUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-13
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1XUAZXVlEABRdfQAYIURYDDFJEGgEWQ1pKWRpeAg0aAkU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-14
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwNSVgdXUFYEChdfQAYIURYDDFJEGgEWQ1pKWRpeAgAeAEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-15
-vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZYVAFRWFUEAxdfQAYIURYDDFJEGgEWQ1pKWRpeAgsfB0U%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-16">复制本组</span>
-          </div>
-        </header>
-        <table>
-      <thead><tr><th>#</th><th>名称</th><th>入口（Cloudflare）</th><th>真实出口</th><th>出口 IP</th><th>ASN / 组织</th><th>实测延迟</th><th>Worker 侧</th><th title="探测 generativelanguage.googleapis.com 的结果：可用=地区放行，被封=403，不通=隧道断">Gemini</th><th title="Scamalytics 欺诈分：越低越干净，≥50 基本一用就弹验证码">欺诈分</th><th></th></tr></thead>
-      <tbody><tr>
-      <td class="mono dim">01</td>
-      <td class="nm">韩国-机房-01 <span class="badge dc">机房</span></td>
       <td class="mono">104.26.0.10:443</td>
-      <td class="mono dim">8.213.151.128:3128</td>
-      <td class="mono">8.213.151.128</td>
-      <td class="mono dim org">Alibaba.com Singapore E-Commerce Private Limited</td>
-      <td class="mono"><b>1250 ms</b></td>
-      <td class="mono dim">366 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">0</span></td>
+      <td class="mono dim">public-vpn-225.opengw.net:443</td>
+      <td class="mono">219.100.37.246</td>
+      <td class="mono dim org">SoftEther Corporation</td>
+      <td class="mono">3137 ms</td>
+      <td class="mono dim">3137 ms</td>
+      <td class="mono dim">—</td>
+      <td class="mono"><span class="fraud dim" title="risk=medium · 一般">33</span><span class="dim" style="font-size:11px;margin-left:5px">一般</span></td>
       <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbWRpTVQdNUFAGHAgCCEFKFBFCEEMSAh4FAQ1F&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E6%9C%BA%E6%88%BF-01">复制 vless</code>
-        <code class="copy" data-copy="http://8.213.151.128:3128">复制 HTTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">02</td>
-      <td class="nm">韩国-机房-02 <span class="badge dc">机房</span></td>
-      <td class="mono">104.26.10.209:443</td>
-      <td class="mono dim">43.128.144.133:18080</td>
-      <td class="mono">43.128.144.133</td>
-      <td class="mono dim org">Tencent Cloud Computing</td>
-      <td class="mono"><b>2022 ms</b></td>
-      <td class="mono dim">1215 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">1</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbVQdPVQZbT1QDBhcBA1BEGkNdDUVEGhcFCwUAHUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E6%9C%BA%E6%88%BF-02">复制 vless</code>
-        <code class="copy" data-copy="http://43.128.144.133:18080">复制 HTTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">03</td>
-      <td class="nm">韩国-住宅-01 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.1.1:443</td>
-      <td class="mono dim">vpn319036584.opengw.net:1556</td>
-      <td class="mono">218.152.228.104</td>
-      <td class="mono dim org">KORNET</td>
-      <td class="mono"><b>2061 ms</b></td>
-      <td class="mono dim">1058 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwdQXQRQV1APBhdfQAYIURYDDFJEGgEWQ1pKWRpeAg0YB0U%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-01">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn319036584.opengw.net:1556">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">04</td>
-      <td class="nm">韩国-住宅-02 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.0.10:443</td>
-      <td class="mono dim">vpn115711237.opengw.net:1657</td>
-      <td class="mono">1.234.134.66</td>
-      <td class="mono dim org">broadNnet</td>
-      <td class="mono"><b>2369 ms</b></td>
-      <td class="mono dim">2786 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">3</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwVQUQNSUFcEBRdfQAYIURYDDFJEGgEWQ1pKWRpeAg4YBkU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-02">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn115711237.opengw.net:1657">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">05</td>
-      <td class="nm">韩国-住宅-03 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.0.1:443</td>
-      <td class="mono dim">vpn454046873.opengw.net:1595</td>
-      <td class="mono">1.246.64.206</td>
-      <td class="mono dim org">SK Broadband Co Ltd</td>
-      <td class="mono"><b>2385 ms</b></td>
-      <td class="mono dim">1604 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">2</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBUUARXV10AARdfQAYIURYDDFJEGgEWQ1pKWRpeAg0UBEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-03">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn454046873.opengw.net:1595">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">06</td>
-      <td class="nm">韩国-住宅-04 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.10.209:443</td>
-      <td class="mono dim">vpn457253712.opengw.net:1589</td>
-      <td class="mono">125.136.132.109</td>
-      <td class="mono dim org">Kornet</td>
-      <td class="mono"><b>2388 ms</b></td>
-      <td class="mono dim">2939 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">0</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwBUUwZWUlIGABdfQAYIURYDDFJEGgEWQ1pKWRpeAg0VCEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-04">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn457253712.opengw.net:1589">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">07</td>
-      <td class="nm">韩国-住宅-05 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.1.1:443</td>
-      <td class="mono dim">vpn712754006.opengw.net:995</td>
-      <td class="mono">118.34.253.165</td>
-      <td class="mono dim org">Korea Telecom</td>
-      <td class="mono"><b>2441 ms</b></td>
-      <td class="mono dim">2613 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">6</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwNQVgNWVVUHBBdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-05">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn712754006.opengw.net:995">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">08</td>
-      <td class="nm">韩国-住宅-06 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.10.20:443</td>
-      <td class="mono dim">vpn269638621.opengw.net:995</td>
-      <td class="mono">175.209.0.7</td>
-      <td class="mono dim org">Kornet</td>
-      <td class="mono"><b>2549 ms</b></td>
-      <td class="mono dim">2890 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZXXQJQWVMFAxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-06">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn269638621.opengw.net:995">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">09</td>
-      <td class="nm">韩国-住宅-07 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.0.10:443</td>
-      <td class="mono dim">vpn736555992.opengw.net:1905</td>
-      <td class="mono">125.136.43.108</td>
-      <td class="mono dim org">Kornet</td>
-      <td class="mono"><b>2715 ms</b></td>
-      <td class="mono dim">2737 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwNSUgFWVFwOABdfQAYIURYDDFJEGgEWQ1pKWRpeAgEdBEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-07">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn736555992.opengw.net:1905">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">10</td>
-      <td class="nm">韩国-住宅-08 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.0.1:443</td>
-      <td class="mono dim">vpn283166907.opengw.net:1766</td>
-      <td class="mono">211.250.252.189</td>
-      <td class="mono dim org">Kornet</td>
-      <td class="mono"><b>2722 ms</b></td>
-      <td class="mono dim">3353 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZZVwVVV1wHBRdfQAYIURYDDFJEGgEWQ1pKWRpeAg8bB0U%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-08">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn283166907.opengw.net:1766">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">11</td>
-      <td class="nm">韩国-住宅-09 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.0.20:443</td>
-      <td class="mono dim">vpn682942055.opengw.net:995</td>
-      <td class="mono">211.184.149.54</td>
-      <td class="mono dim org">Kornet</td>
-      <td class="mono"><b>2842 ms</b></td>
-      <td class="mono dim">3035 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwJZVg1XU1UCBxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-09">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn682942055.opengw.net:995">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">12</td>
-      <td class="nm">韩国-住宅-10 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.10.20:443</td>
-      <td class="mono dim">vpn256736774.opengw.net:1449</td>
-      <td class="mono">222.234.157.52</td>
-      <td class="mono dim org">broadNnet</td>
-      <td class="mono"><b>2872 ms</b></td>
-      <td class="mono dim">3194 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">3</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZUUgNQV1IABhdfQAYIURYDDFJEGgEWQ1pKWRpeAgwZCEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-10">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn256736774.opengw.net:1449">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">13</td>
-      <td class="nm">韩国-住宅-11 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.1.10:443</td>
-      <td class="mono dim">vpn506366024.opengw.net:995</td>
-      <td class="mono">112.161.1.3</td>
-      <td class="mono dim org">Korea Telecom</td>
-      <td class="mono"><b>3563 ms</b></td>
-      <td class="mono dim">2812 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">6</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwFRUgdVV1UFBhdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-11">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn506366024.opengw.net:995">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">14</td>
-      <td class="nm">韩国-住宅-12 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.0.10:443</td>
-      <td class="mono dim">vpn942772599.opengw.net:995</td>
-      <td class="mono">220.118.175.219</td>
-      <td class="mono dim org">Kornet</td>
-      <td class="mono"><b>3618 ms</b></td>
-      <td class="mono dim">3004 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1VVgNUU1AOCxdfQAYIURYDDFJEGgEWQ1pKWRpeCgEYTA%3D%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-12">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn942772599.opengw.net:995">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">15</td>
-      <td class="nm">韩国-住宅-13 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.10.209:443</td>
-      <td class="mono dim">vpn973325414.opengw.net:1984</td>
-      <td class="mono">211.198.22.9</td>
-      <td class="mono dim org">KORNET</td>
-      <td class="mono"><b>3958 ms</b></td>
-      <td class="mono dim">3001 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.10.209:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1WVwdRVFEGBhdfQAYIURYDDFJEGgEWQ1pKWRpeAgEVBUU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-13">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn973325414.opengw.net:1984">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">16</td>
-      <td class="nm">韩国-住宅-14 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.1.1:443</td>
-      <td class="mono dim">vpn964247477.opengw.net:1573</td>
-      <td class="mono">121.134.136.164</td>
-      <td class="mono dim org">Kornet</td>
-      <td class="mono"><b>4042 ms</b></td>
-      <td class="mono dim">3034 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">0</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.1:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDw1XUAZXVlEABRdfQAYIURYDDFJEGgEWQ1pKWRpeAg0aAkU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-14">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn964247477.opengw.net:1573">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">17</td>
-      <td class="nm">韩国-住宅-15 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.1.20:443</td>
-      <td class="mono dim">vpn732341338.opengw.net:1831</td>
-      <td class="mono">220.123.97.183</td>
-      <td class="mono dim org">Kornet</td>
-      <td class="mono"><b>4150 ms</b></td>
-      <td class="mono dim">3387 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwNSVgdXUFYEChdfQAYIURYDDFJEGgEWQ1pKWRpeAgAeAEU%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-15">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn732341338.opengw.net:1831">复制 SSTP</code>
-      </td>
-    </tr><tr>
-      <td class="mono dim">18</td>
-      <td class="nm">韩国-住宅-16 <span class="badge resi">住宅</span></td>
-      <td class="mono">104.26.0.20:443</td>
-      <td class="mono dim">vpn290529031.opengw.net:1326</td>
-      <td class="mono">175.196.156.201</td>
-      <td class="mono dim org">Kornet</td>
-      <td class="mono"><b>4328 ms</b></td>
-      <td class="mono dim">2930 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
-      <td class="mono"><span class="fraud ok" title="risk=low · 干净">4</span></td>
-      <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE05JDwZYVAFRWFUEAxdfQAYIURYDDFJEGgEWQ1pKWRpeAgsfB0U%3D&amp;encryption=none&amp;alpn=#%E9%9F%A9%E5%9B%BD-%E4%BD%8F%E5%AE%85-16">复制 vless</code>
-        <code class="copy" data-copy="sstp://vpn:vpn@vpn290529031.opengw.net:1326">复制 SSTP</code>
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPEURESA8YEUBLSEoKUlVIEwIbF0QPRhhBEQREQU5fQgdEDENbElkSFA9cXEZMQ1kJVhoXE0hMA1gIBxkVEQsaAAsFHgwWUw9KFRleXVkWHxdIQkoQEQIZBQtE&amp;encryption=none&amp;alpn=#%E6%97%A5%E6%9C%AC-%E4%BD%8F%E5%AE%85-14">复制 vless</code>
+        <code class="copy" data-copy="sstp://vpn:vpn@public-vpn-225.opengw.net:443">复制 SSTP</code>
       </td>
     </tr></tbody>
     </table>
@@ -893,7 +968,7 @@ vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;ty
             <span class="pill">1 节点</span>
             <span class="pill resi">住宅 0</span>
             <span class="pill dc">机房 1</span>
-            <span class="copy pill btn" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbVRpQUABNUFEBHAsBEk9ERg5fFhUKAB1J&amp;encryption=none&amp;alpn=#%E6%96%B0%E5%8A%A0%E5%9D%A1-%E6%9C%BA%E6%88%BF-01">复制本组</span>
+            <span class="copy pill btn" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbVRpQUABNUFEBHAsBEk9ERg5fFhUKAB1J&amp;encryption=none&amp;alpn=#%E6%96%B0%E5%8A%A0%E5%9D%A1-%E6%9C%BA%E6%88%BF-01">复制本组</span>
           </div>
         </header>
         <table>
@@ -901,16 +976,16 @@ vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;ty
       <tbody><tr>
       <td class="mono dim">01</td>
       <td class="nm">新加坡-机房-01 <span class="badge dc">机房</span></td>
-      <td class="mono">104.26.1.10:443</td>
+      <td class="mono">104.26.0.10:443</td>
       <td class="mono dim">4.144.146.21:80</td>
       <td class="mono">23.98.123.27</td>
       <td class="mono dim org">Microsoft Azure Cloud (southeastasia)</td>
-      <td class="mono"><b>1128 ms</b></td>
-      <td class="mono dim">922 ms</td>
-      <td class="mono"><span class="gem ok" title="真实客户端验证通过">可用</span></td>
+      <td class="mono">926 ms</td>
+      <td class="mono dim">926 ms</td>
+      <td class="mono dim">—</td>
       <td class="mono"><span class="fraud ok" title="risk=low · 干净">0</span></td>
       <td class="acts">
-        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.1.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbVRpQUABNUFEBHAsBEk9ERg5fFhUKAB1J&amp;encryption=none&amp;alpn=#%E6%96%B0%E5%8A%A0%E5%9D%A1-%E6%9C%BA%E6%88%BF-01">复制 vless</code>
+        <code class="copy" data-copy="vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.10:443?security=tls&amp;type=ws&amp;host=ipauto-edge.pages.dev&amp;fp=chrome&amp;sni=ipauto-edge.pages.dev&amp;path=%2Fvideo%2FSRtESRMDFFsPCkNESA8YEV1XXkwKUlVIEwIbVRpQUABNUFEBHAsBEk9ERg5fFhUKAB1J&amp;encryption=none&amp;alpn=#%E6%96%B0%E5%8A%A0%E5%9D%A1-%E6%9C%BA%E6%88%BF-01">复制 vless</code>
         <code class="copy" data-copy="http://4.144.146.21:80">复制 HTTP</code>
       </td>
     </tr></tbody>
@@ -918,9 +993,8 @@ vless://2900cf6a-b708-4358-8d38-189a4ad4cae7@104.26.0.20:443?security=tls&amp;ty
       </section>
 
   <details>
-    <summary>失败的节点（1131）</summary>
-    <ul class="plays"><li><span class="mono">vpn267947139.opengw.net:1663</span> — <span class="dim">Client network socket disconnected before secure TLS connection was established</span></li><li><span class="mono">vpn689660871.opengw.net:1385</span> — <span class="dim">Client network socket disconnected before secure TLS connection was established</span></li><li><span class="mono">vpn979052232.opengw.net:1366</span> — <span class="dim">Client network socket disconnected before secure TLS connection was established</span></li><li><span class="mono">vpn499499703.opengw.net:995</span> — <span class="dim">隧道内 TCP 握手超时</span></li><li><span class="mono">vpn352582432.opengw.net:1628</span> — <span class="dim">Client network socket disconnected before secure TLS connection was established</span></li><li><span class="mono">vpn194250677.opengw.net:1914</span> — <span class="dim">Client network socket disconnected before secure TLS connection was established</span></li><li><span class="mono">vpn225839449.opengw.net:1288</span> — <span class="dim">Client network socket disconnected before secure TLS connection was established</span></li><li><span class="mono">vpn320281633.opengw.net:1872</span> — <span class="dim">Client network socket disconnected before secure TLS connection was established</span></li><li><span class="mono">vpn154337648.opengw.net:1518</span> — <span class="dim">Client network socket disconnected before secure TLS connection was established</span></li><li><span class="mono">vpn858962315.opengw.net:995</span> — <span class="dim">Client network socket disconnected before secure TLS connection was established</span></li><li><span class="mono">vpn495744622.opengw.net:995</span> — <span class="dim">Client network socket disconnected before secure TLS connection was established</span></li><li><span class="mono">vpn556067728.opengw.net:1510</span> — <span class="dim">E0790000:error:0A000119:SSL routines:tls_get_more_records:decryption failed or bad record mac:openssl\ssl\record\methods\tls_common.c:874:
-</span></li><li><span class="mono">public-vpn-221.opengw.net:443</span> — <span class="dim">Client network socket disconnected before secure TLS connection was established</span></li><li><span class="mono">public-vpn-53.opengw.net:443</span> — <span class="dim">连接已被对端关闭</span></li><li><span class="mono">laud.opengw.net:443</span> — <span class="dim">隧道内 TCP 握手超时</span></li><li><span class="mono">43.108.84.178:1080</span> — <span class="dim">read ECONNRESET</span></li><li><span class="mono">43.108.84.178:1080</span> — <span class="dim">代理握手超时</span></li><li><span class="mono">45.155.69.220:1080</span> — <span class="dim">CONNECT 响应异常: </span></li><li><span class="mono">45.155.69.220:1080</span> — <span class="dim">代理握手超时</span></li><li><span class="mono">103.248.228.166:5555</span> — <span class="dim">read ECONNRESET</span></li><li><span class="mono">103.248.228.166:5555</span> — <span class="dim">代理握手超时</span></li><li><span class="mono">51.79.173.71:443</span> — <span class="dim">CONNECT 响应异常: </span></li><li><span class="mono">51.79.173.71:443</span> — <span class="dim">代理握手超时</span></li><li><span class="mono">23.106.249.34:21125</span> — <span class="dim">连接 23.106.249.34:21125 超时</span></li><li><span class="mono">23.106.249.34:21125</span> — <span class="dim">连接 23.106.249.34:21125 超时</span></li><li><span class="mono">23.106.249.54:6550</span> — <span class="dim">连接 23.106.249.54:6550 超时</span></li><li><span class="mono">23.106.249.54:6550</span> — <span class="dim">连接 23.106.249.54:6550 超时</span></li><li><span class="mono">23.106.249.52:2569</span> — <span class="dim">连接 23.106.249.52:2569 超时</span></li><li><span class="mono">23.106.249.52:2569</span> — <span class="dim">连接 23.106.249.52:2569 超时</span></li><li><span class="mono">35.187.237.178:443</span> — <span class="dim">CONNECT 响应异常: </span></li></ul>
+    <summary>失败的节点（1070）</summary>
+    <ul class="plays"><li><span class="mono">vpn699884073.opengw.net:1556</span> — <span class="dim">隧道内 TCP 握手超时</span></li><li><span class="mono">vpn194702529.opengw.net:1457</span> — <span class="dim">连接 vpn194702529.opengw.net:1457 超时</span></li><li><span class="mono">vpn464496826.opengw.net:1671</span> — <span class="dim">连接 vpn464496826.opengw.net:1671 超时</span></li><li><span class="mono">vpn236606284.opengw.net:1508</span> — <span class="dim">连接 vpn236606284.opengw.net:1508 超时</span></li><li><span class="mono">vpn360411396.opengw.net:1629</span> — <span class="dim">连接 vpn360411396.opengw.net:1629 超时</span></li><li><span class="mono">vpn195732056.opengw.net:1715</span> — <span class="dim">连接 vpn195732056.opengw.net:1715 超时</span></li><li><span class="mono">vpn281068585.opengw.net:995</span> — <span class="dim">连接 vpn281068585.opengw.net:995 超时</span></li><li><span class="mono">vpn429144366.opengw.net:1780</span> — <span class="dim">连接 vpn429144366.opengw.net:1780 超时</span></li><li><span class="mono">public-vpn-227.opengw.net:443</span> — <span class="dim">连接已被对端关闭</span></li><li><span class="mono">2i6.opengw.net:443</span> — <span class="dim">隧道内 TCP 握手超时</span></li><li><span class="mono">43.108.84.178:1080</span> — <span class="dim">read ECONNRESET</span></li><li><span class="mono">43.108.84.178:1080</span> — <span class="dim">代理握手超时</span></li><li><span class="mono">45.155.69.220:1080</span> — <span class="dim">CONNECT 响应异常: </span></li><li><span class="mono">45.155.69.220:1080</span> — <span class="dim">代理握手超时</span></li><li><span class="mono">103.248.228.166:5555</span> — <span class="dim">read ECONNRESET</span></li><li><span class="mono">103.248.228.166:5555</span> — <span class="dim">代理握手超时</span></li><li><span class="mono">167.71.204.247:9050</span> — <span class="dim">CONNECT 被拒绝: HTTP 501</span></li><li><span class="mono">167.71.204.247:9050</span> — <span class="dim">代理握手超时</span></li><li><span class="mono">51.79.173.71:443</span> — <span class="dim">CONNECT 响应异常: </span></li><li><span class="mono">51.79.173.71:443</span> — <span class="dim">代理握手超时</span></li><li><span class="mono">23.106.249.34:21125</span> — <span class="dim">CONNECT 响应异常: </span></li><li><span class="mono">23.106.249.34:21125</span> — <span class="dim">代理握手超时</span></li><li><span class="mono">23.106.249.54:6550</span> — <span class="dim">CONNECT 响应异常: </span></li><li><span class="mono">23.106.249.54:6550</span> — <span class="dim">代理握手超时</span></li><li><span class="mono">23.106.249.52:2569</span> — <span class="dim">CONNECT 响应异常: </span></li><li><span class="mono">23.106.249.52:2569</span> — <span class="dim">代理握手超时</span></li><li><span class="mono">35.187.237.178:443</span> — <span class="dim">CONNECT 响应异常: </span></li><li><span class="mono">35.187.237.178:443</span> — <span class="dim">代理握手超时</span></li><li><span class="mono">165.22.60.108:443</span> — <span class="dim">CONNECT 响应异常:  </span></li><li><span class="mono">165.22.60.108:443</span> — <span class="dim">代理握手超时</span></li></ul>
   </details>
 
   <footer>
