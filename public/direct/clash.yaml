@@ -7,17 +7,17 @@ mode: rule
 log-level: info
 
 proxies:
-  - name: "KR-机房-538ms-8.213.151.128"
+  - name: "KR-机房-646ms-8.213.151.128"
     type: http
     server: 8.213.151.128
     port: 3128
 
-  - name: "SG-机房-742ms-4.144.146.21"
+  - name: "SG-机房-818ms-4.144.146.21"
     type: http
     server: 4.144.146.21
     port: 80
 
-  - name: "JP-机房-806ms-8.209.255.13"
+  - name: "JP-机房-1000ms-8.209.255.13"
     type: http
     server: 8.209.255.13
     port: 3128
@@ -29,30 +29,30 @@ proxy-groups:
     interval: 300
     tolerance: 60
     proxies:
-      - "KR-机房-538ms-8.213.151.128"
-      - "SG-机房-742ms-4.144.146.21"
-      - "JP-机房-806ms-8.209.255.13"
+      - "KR-机房-646ms-8.213.151.128"
+      - "SG-机房-818ms-4.144.146.21"
+      - "JP-机房-1000ms-8.209.255.13"
 
   - name: "KR"
     type: url-test
     url: "http://www.gstatic.com/generate_204"
     interval: 300
     proxies:
-      - "KR-机房-538ms-8.213.151.128"
+      - "KR-机房-646ms-8.213.151.128"
 
   - name: "SG"
     type: url-test
     url: "http://www.gstatic.com/generate_204"
     interval: 300
     proxies:
-      - "SG-机房-742ms-4.144.146.21"
+      - "SG-机房-818ms-4.144.146.21"
 
   - name: "JP"
     type: url-test
     url: "http://www.gstatic.com/generate_204"
     interval: 300
     proxies:
-      - "JP-机房-806ms-8.209.255.13"
+      - "JP-机房-1000ms-8.209.255.13"
 
 rules:
   - MATCH,最快

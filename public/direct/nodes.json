@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T12:01:33.937Z",
+ "generated_at": "2026-12-06T11:59:19.488Z",
  "nodes": [
   {
    "cc": "KR",
@@ -8,7 +8,7 @@
    "port": 3128,
    "user": null,
    "pass": null,
-   "direct_ms": 538,
+   "direct_ms": 646,
    "exitIp": "8.213.151.128",
    "loc": "KR",
    "country": "South Korea",
@@ -26,7 +26,7 @@
    "port": 80,
    "user": null,
    "pass": null,
-   "direct_ms": 742,
+   "direct_ms": 818,
    "exitIp": "23.98.123.27",
    "loc": "SG",
    "country": "Singapore",
@@ -44,7 +44,7 @@
    "port": 3128,
    "user": null,
    "pass": null,
-   "direct_ms": 806,
+   "direct_ms": 1000,
    "exitIp": "8.209.255.13",
    "loc": "JP",
    "country": "Japan",
