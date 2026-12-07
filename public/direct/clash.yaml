@@ -7,30 +7,40 @@ mode: rule
 log-level: info
 
 proxies:
-  - name: "JP-机房-262ms-8.209.255.13"
+  - name: "JP-机房-551ms-8.209.255.13"
     type: http
     server: 8.209.255.13
     port: 3128
 
-  - name: "SG-机房-295ms-4.144.146.21"
+  - name: "JP-机房-555ms-140.238.32.108"
     type: http
-    server: 4.144.146.21
+    server: 140.238.32.108
+    port: 3128
+
+  - name: "SG-机房-859ms-129.226.206.61"
+    type: http
+    server: 129.226.206.61
     port: 80
 
-  - name: "KR-机房-494ms-8.213.151.128"
+  - name: "KR-机房-1129ms-8.213.151.128"
     type: http
     server: 8.213.151.128
     port: 3128
 
-  - name: "JP-机房-2078ms-158.101.152.7"
+  - name: "JP-住宅-1935ms-116.80.49.179"
+    type: http
+    server: 116.80.49.179
+    port: 6000
+
+  - name: "SG-机房-2275ms-8.219.97.248"
+    type: http
+    server: 8.219.97.248
+    port: 80
+
+  - name: "JP-机房-2440ms-158.101.152.7"
     type: http
     server: 158.101.152.7
     port: 7890
-
-  - name: "KR-机房-2209ms-43.128.144.133"
-    type: http
-    server: 43.128.144.133
-    port: 18080
 
 proxy-groups:
   - name: "最快"
@@ -39,34 +49,38 @@ proxy-groups:
     interval: 300
     tolerance: 60
     proxies:
-      - "JP-机房-262ms-8.209.255.13"
-      - "SG-机房-295ms-4.144.146.21"
-      - "KR-机房-494ms-8.213.151.128"
-      - "JP-机房-2078ms-158.101.152.7"
-      - "KR-机房-2209ms-43.128.144.133"
+      - "JP-机房-551ms-8.209.255.13"
+      - "JP-机房-555ms-140.238.32.108"
+      - "SG-机房-859ms-129.226.206.61"
+      - "KR-机房-1129ms-8.213.151.128"
+      - "JP-住宅-1935ms-116.80.49.179"
+      - "SG-机房-2275ms-8.219.97.248"
+      - "JP-机房-2440ms-158.101.152.7"
 
   - name: "JP"
     type: url-test
     url: "http://www.gstatic.com/generate_204"
     interval: 300
     proxies:
-      - "JP-机房-262ms-8.209.255.13"
-      - "JP-机房-2078ms-158.101.152.7"
+      - "JP-机房-551ms-8.209.255.13"
+      - "JP-机房-555ms-140.238.32.108"
+      - "JP-住宅-1935ms-116.80.49.179"
+      - "JP-机房-2440ms-158.101.152.7"
 
   - name: "SG"
     type: url-test
     url: "http://www.gstatic.com/generate_204"
     interval: 300
     proxies:
-      - "SG-机房-295ms-4.144.146.21"
+      - "SG-机房-859ms-129.226.206.61"
+      - "SG-机房-2275ms-8.219.97.248"
 
   - name: "KR"
     type: url-test
     url: "http://www.gstatic.com/generate_204"
     interval: 300
     proxies:
-      - "KR-机房-494ms-8.213.151.128"
-      - "KR-机房-2209ms-43.128.144.133"
+      - "KR-机房-1129ms-8.213.151.128"
 
 rules:
   - MATCH,最快
